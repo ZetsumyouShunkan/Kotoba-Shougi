@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#17251f" />
+<title>ことば将棋</title>
+<style>
+:root{--bg:#f3f0e7;--paper:#fffdf7;--ink:#202820;--muted:#71796e;--green:#244c3c;--green2:#356b52;--gold:#c99d45;--line:#ddd7c8;--red:#a4473c;--blue:#38658a;--cell:#e7bd78;--cell2:#ecc98d;--shadow:0 12px 30px rgba(35,42,32,.10)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#fffdf5 0,#f3f0e7 52%,#e9e5d9 100%);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}button{font:inherit;cursor:pointer}button:disabled{cursor:not-allowed;opacity:.42}.app{max-width:1500px;margin:auto;padding:18px clamp(10px,2vw,28px) 36px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:var(--green);color:#f8e9bf;display:grid;place-items:center;font-size:25px;box-shadow:var(--shadow)}h1{font-size:clamp(22px,3vw,32px);margin:0;letter-spacing:.04em}.subtitle{color:var(--muted);font-size:12px;margin-top:2px}.modebar{display:flex;gap:7px;flex-wrap:wrap}.modebar button,.btn{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:9px 13px;color:var(--ink);font-weight:650;transition:.15s}.modebar button.active,.btn.primary{background:var(--green);border-color:var(--green);color:#fff}.btn.gold{background:#f3e5c4;border-color:#e5ce99;color:#5b4216}.btn.danger{color:var(--red);border-color:#d7b3ad}.btn.small{padding:6px 9px;font-size:12px}.statusline{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#e8e5d9;border:1px solid var(--line);padding:9px 13px;border-radius:12px;margin-bottom:14px;font-size:13px}.statusline strong{color:var(--green)}.pill{display:inline-flex;align-items:center;gap:6px;border-radius:30px;padding:4px 9px;background:#d9e6dc;color:#244c3c;font-size:11px;font-weight:750}.pill.red{background:#f1ded9;color:#913d34}.layout{display:grid;grid-template-columns:minmax(190px,245px) minmax(320px,680px) minmax(250px,330px);gap:14px;align-items:start}.panel{background:rgba(255,253,247,.94);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow);min-width:0}.panel h2{font-size:15px;margin:0 0 11px;display:flex;align-items:center;justify-content:space-between}.panel h3{font-size:13px;margin:13px 0 7px}.muted{color:var(--muted);font-size:12px;line-height:1.55}.board-wrap{background:#d5a75f;padding:clamp(5px,1vw,10px);border:5px solid #9d6d32;border-radius:13px;box-shadow:inset 0 0 0 1px #f4d69d,0 16px 30px rgba(80,49,18,.2);width:100%;max-width:680px;margin:auto}.app{transform-origin:center center;transition:transform .32s ease}.app.local-white-view{transform:rotate(180deg)}body.local-white-view .modal{transform:rotate(180deg);transform-origin:center center}.app.local-white-view .piece.white .hp{transform:none}.board{position:relative;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));gap:1.5px;background:#9a652b;aspect-ratio:1/1;width:100%;min-width:0;min-height:0;overflow:hidden}.sq{position:relative;display:grid;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;appearance:none;border:0;border-radius:1px;background:var(--cell);place-items:center;padding:0;color:#302418}.sq:nth-child(odd){background:var(--cell2)}.sq.selected{outline:3px solid #2b6eae;outline-offset:-3px;z-index:2;background:#f4dc9e}.sq.target{box-shadow:inset 0 0 0 3px rgba(48,111,73,.85)}.sq.last{background:#f3d991}.piece{position:absolute;inset:6% 8%;width:auto;height:auto;clip-path:polygon(50% 0,94% 15%,86% 100%,14% 100%,6% 15%);background:#f6e6bf;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;filter:drop-shadow(1px 2px 1px rgba(50,30,10,.38));font-family:"Yu Mincho",serif;font-weight:850;font-size:clamp(15px,2.2vw,27px);line-height:1;pointer-events:none}.piece.white{transform:rotate(180deg);background:#e6d5af}.piece .mini{font-family:system-ui,sans-serif;font-size:8px;line-height:1.1;margin-top:3px;color:#7c3b29}.piece .hp{position:absolute;right:12%;bottom:7%;font:700 9px system-ui;color:#a42f28;transform:none}.piece.white .hp{transform:rotate(180deg)}.coord{position:absolute;font-size:8px;color:#8f5d2a;pointer-events:none;right:2px;top:1px;opacity:.5}.board-footer{display:flex;justify-content:space-between;gap:10px;margin:10px 2px 0;font-size:11px;color:#60411f}.side-head{display:flex;justify-content:space-between;align-items:center;gap:5px}.side-head .turn-dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--green);margin-right:5px}.side-head.white .turn-dot{background:#b0a18c}.hand-list{display:flex;flex-wrap:wrap;gap:6px}.hand-item{position:relative;display:flex;align-items:center;gap:5px;border:1px solid #ddd2bd;background:#f8f0df;border-radius:9px;padding:5px 7px;font-size:12px;color:#3a3024}.hand-item.selected{outline:2px solid var(--blue);background:#e7f0f8}.hand-item .hand-glyph{font-size:19px;font-family:"Yu Mincho",serif;font-weight:800}.hand-item .pts{font-size:10px;color:#806c4c}.hand-item .spend{accent-color:var(--green);margin:0}.hand-block{margin-bottom:15px}.hand-block.active{border-left:3px solid var(--green);padding-left:8px}.hand-block h3{margin:0 0 7px;font-size:13px}.piece-detail{margin-top:10px;padding:9px;background:#f3efe4;border-radius:10px;font-size:12px}.ability-tag{display:block;padding:6px 8px;margin-top:5px;border-radius:8px;background:#e5eddf;color:#284a36;font-size:11px;line-height:1.45}.ability-tag b{color:#1d3929}.shop-section{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.cost-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}.cost{font-size:12px;color:var(--muted)}.offers{display:grid;gap:7px;margin-top:8px}.offer{border:1px solid #ddcfaa;background:#fbf4e4;border-radius:10px;text-align:left;padding:9px 10px;font-weight:700;color:#5b441d}.offer small{display:block;color:#947b4e;font-size:10px;margin-top:3px;font-weight:500}.draft{display:flex;flex-wrap:wrap;gap:6px;min-height:42px;padding:8px;background:#f2eee3;border-radius:10px}.word{background:#fff;border:1px solid #d6cdbb;border-radius:8px;padding:6px 8px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px}.word button{border:0;background:none;color:#a14b3d;padding:0 1px;font-size:13px;line-height:1}.word button.order{color:#8c7b5b}.validity{font-size:12px;border-radius:9px;padding:8px;margin-top:8px;line-height:1.5}.validity.good{background:#e1eddf;color:#245338}.validity.bad{background:#f5e8dc;color:#8d4c30}.validity.neutral{background:#eeeae0;color:#6b685f}.assign-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:9px}.log{display:flex;flex-direction:column-reverse;gap:6px;max-height:190px;overflow:auto}.log-item{font-size:11px;line-height:1.45;padding:6px 8px;border-left:2px solid #cdb77f;background:#f8f5ed;border-radius:0 7px 7px 0}.log-item time{color:#999;font-size:9px;margin-right:6px}.center-col{min-width:0}.turn-banner{display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:10px;font-size:13px;font-weight:750;color:var(--green)}.turn-banner .dot{width:10px;height:10px;border-radius:50%;background:var(--green)}.turn-banner.white{color:#75634a}.turn-banner.white .dot{background:#ae9c80}.hint{font-size:11px;color:#736c5d;text-align:center;margin:9px 0 0;min-height:18px}.modal{position:fixed;inset:0;background:rgba(18,27,22,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}.modal.show{display:flex}.modal-card{width:min(420px,100%);background:var(--paper);border-radius:18px;padding:20px;box-shadow:0 25px 70px #101a15a6}.modal-card h2{margin:0 0 8px;font-size:20px}.modal-card p{font-size:13px;color:var(--muted);line-height:1.55}.modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.field{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:16px;letter-spacing:.15em;text-transform:uppercase;background:#fff}.code-display{font-size:32px;letter-spacing:.28em;font-weight:850;color:var(--green);background:#e9efe8;border-radius:12px;text-align:center;padding:13px;margin:12px 0}.winner{background:#f4e5bd;border:1px solid #e3c77f;color:#624913;border-radius:12px;padding:10px;text-align:center;font-weight:800;margin-bottom:10px;display:none}.tiny-note{font-size:10px;color:#8a8478;line-height:1.5}.mobile-section{display:none}
+
+.shot-layer{position:absolute;inset:0;z-index:30;pointer-events:none;overflow:visible}.shot-projectile{position:absolute;display:grid;place-items:center;width:8.2%;aspect-ratio:1/1;clip-path:polygon(50% 0,94% 15%,86% 100%,14% 100%,6% 15%);background:#fff0c7;color:#3b2918;font-family:'Yu Mincho',serif;font-size:clamp(16px,3vw,28px);font-weight:900;filter:drop-shadow(2px 3px 2px #39240b99);border:1px solid #9d6d32;z-index:3;transform:translate(-50%,-50%);text-shadow:0 1px #fff}.shot-projectile.white{background:#e8d7b4}.shot-trail{position:absolute;height:5px;border-radius:9px;background:repeating-linear-gradient(90deg,#fff 0 8px,#f1c75c 8px 15px);transform-origin:0 50%;z-index:1;filter:drop-shadow(0 1px 1px #76522b)}.shot-comic{position:absolute;z-index:4;font-weight:1000;font-size:clamp(13px,2.2vw,22px);color:#fff;text-shadow:-2px -2px 0 #5b3218,2px -2px 0 #5b3218,-2px 2px 0 #5b3218,2px 2px 0 #5b3218,0 4px 5px #39220c;white-space:nowrap;transform:translate(-50%,-50%) rotate(-8deg)}.shot-impact{position:absolute;z-index:5;display:grid;place-items:center;width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff8b8 0 18%,#ff9e3d 45%,#e24c2e 75%,transparent 76%);font-size:clamp(16px,2.6vw,27px);font-weight:1000;color:#fff;text-shadow:0 2px 4px #702c10;transform:translate(-50%,-50%) scale(.2);opacity:0}
+.debug-rank{margin-top:9px}.debug-rank-title{font-size:11px;font-weight:800;color:var(--green);margin-bottom:5px}.debug-word-grid{display:flex;flex-wrap:wrap;gap:5px}.debug-word{border:1px solid #d8cdb8;background:#fbf5e8;border-radius:8px;padding:6px 8px;color:#352f24;font-size:12px}.debug-word:active{background:#e8dfca}.debug-word small{display:block;color:var(--muted);font-size:9px;font-weight:600}.@media(max-width:1050px){.layout{grid-template-columns:minmax(180px,230px) minmax(300px,1fr)}.right-panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:15px}.right-panel .shop-wrap{grid-column:1}.right-panel .log-wrap{grid-column:2;grid-row:1/3}.right-panel .detail-wrap{grid-column:1}}
+@media(max-width:700px){.app{padding:10px 8px 24px}.topbar{align-items:flex-start;flex-direction:column}.modebar{width:100%}.modebar button{flex:1;padding:8px 5px;font-size:12px}.statusline{align-items:flex-start;flex-direction:column;gap:5px}.layout{display:flex;flex-direction:column}.center-col{order:1;width:100%}.left-panel{order:2;width:100%}.right-panel{order:3;width:100%;display:block}.board-wrap{max-width:min(100%,620px)}.sq{touch-action:manipulation}.piece{font-size:clamp(13px,4.2vw,24px)}.piece .mini{font-size:7px}.panel{padding:12px}.right-panel .log{max-height:130px}.board-footer{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="app" id="appRoot">
+  <header class="topbar">
+    <div class="brand"><div class="logo">詞</div><div><h1>ことば将棋</h1><div class="subtitle">駒を捧げ、言葉をつなぎ、盤上に能力を刻め。</div></div></div>
+    <nav class="modebar" aria-label="ゲームモード">
+      <button id="modeLocal" class="active">2人対戦</button><button id="modeCpu">一人練習</button><button id="modeOnline">P2P対戦</button><button id="modeDebug">デバッグ</button><button id="newGame" class="btn">新局</button>
+    </nav>
+  </header>
+  <div class="statusline"><div><span class="pill" id="modePill">LOCAL</span> <span id="statusText">先手の番です。</span></div><div id="connectionText" class="muted">ローカル対戦：この端末で交互に操作します。</div></div>
+  <div class="winner" id="winner"></div>
+  <main class="layout">
+    <aside class="panel left-panel" id="leftPanel">
+      <h2>持ち駒 <span class="muted">消耗 / 打つ</span></h2>
+      <div class="hand-block" id="blackHandBlock"><h3 class="side-head"><span><i class="turn-dot"></i>先手</span><span class="muted" id="blackHandCount"></span></h3><div class="hand-list" id="blackHand"></div></div>
+      <div class="hand-block" id="whiteHandBlock"><h3 class="side-head white"><span><i class="turn-dot"></i>後手</span><span class="muted" id="whiteHandCount"></span></h3><div class="hand-list" id="whiteHand"></div></div>
+      <div class="piece-detail" id="pieceDetail"><span class="muted">盤上の駒を選ぶと、得点・体力・付与能力を確認できます。</span></div>
+      <div class="tiny-note" style="margin-top:10px">駒の体力は1から開始。体力が2以上の駒は、取られた時に体力を1失って盤上に残ります。能力は捕獲後も持ち駒に残り、相手が打ち直しても発動します。</div>
+    </aside>
+    <section class="center-col">
+      <div class="turn-banner" id="turnBanner"><span class="dot"></span><span id="turnText">先手の番</span></div>
+      <div class="board-wrap" id="boardWrap"><div class="board" id="board" role="grid" aria-label="将棋盤"></div></div>
+      <div class="board-footer"><span id="blackSeatLabel">▲ 先手（下側）</span><span>王将を取ると勝利</span><span id="whiteSeatLabel">後手（上側） ▽</span></div>
+      <div class="hint" id="boardHint">自分の駒を選び、移動先を選択してください。</div>
+    </section>
+    <aside class="panel right-panel">
+      <div class="shop-wrap">
+        <h2>単語工房 <span class="pill">WORD LAB</span></h2>
+        <div class="muted">持ち駒を消耗すると単語カードが3枚提示されます。消耗回数にターン制限はありません（前の3枚から1枚選ぶと、次を引けます）。<br>1〜3点：ランク1中心／4〜6点：ランク2が増加／7〜9点：ランク3が半分／10点以上：ランク3が出やすい。</div>
+        <div class="shop-section" id="debugTools" style="display:none">
+          <h3>デバッグ単語パレット <span class="pill">DEBUG</span></h3>
+          <div class="muted">ランクに関係なく好きな単語を何度でも追加できます。追加した単語は通常と同じ文章判定・能力付与に使われます。</div>
+          <div id="debugWords"></div>
+          <button class="btn danger small" id="debugClearDraft" style="margin-top:8px">組み立て中の文章をすべて消去</button>
+        </div>
+        <div class="cost-row"><span class="cost">選択中の消耗得点</span><strong id="costValue">0点</strong></div>
+        <button class="btn gold" id="drawCards" style="width:100%" disabled>選んだ持ち駒を消耗して引く</button>
+        <div class="offers" id="offers"></div><div class="shop-section"><h3>ことば保管庫 <span class="pill">STORAGE</span></h3><div class="muted">カードを保管し、必要なときに文章へ取り出せます。</div><div class="draft" id="vaultCards"></div></div>
+        <div class="shop-section">
+          <h3>文章の組み立て</h3>
+          <div class="draft" id="draft"><span class="muted">選んだ単語カードがここに並びます。</span></div>
+          <div id="validation" class="validity neutral">文章を組み立ててください。順番は自由です。</div>
+          <div class="assign-row"><span class="muted" id="assignTarget">付与先：未選択</span><button class="btn primary small" id="assignAbility" disabled>能力を付与</button></div>
+          <div class="tiny-note" style="margin-top:7px">盤上の味方の駒を選択してから付与します。単語の順序は↑↓で調整できます。条件語より前の対象語は発動対象、後ろの対象語は効果対象です。</div>
+        </div>
+      </div>
+      <div class="detail-wrap">
+        <h3>能力の文法</h3>
+        <div class="tiny-note">条件語（移動 / 捕獲 / 被捕獲）＋対象語＋効果語で構成。条件語より前の対象語は「発動対象」、後ろの対象語は「効果対象」です。<br><br>例1：<b>味方の駒を → 移動する時 → ランダム → 味方の駒を → 体力回復</b><br>＝味方が移動するたび、ランダムな味方1枚の体力+1。<br><br>例2：<b>駒を取る時 → 敵陣に → 敵の駒を → 移動させる</b><br>＝捕獲対象の敵駒を敵陣の空きマスへ移し、捕獲を回避させる。<br><br>例3：<b>駒を取る時 → ランダム → 敵の駒を → 敵陣に → 移動させる</b><br>＝盤上の敵駒をランダムに選び、敵陣へ移動させる。<br><br>例4：<b>移動する時 → 味方の駒を → 生成する</b><br>＝この能力を持つ駒が移動するたび、ランダムな味方駒の複製を生成する。<br><br>例5：<b>移動する時 → 敵の駒を → 移動させる</b><br>＝対象の敵駒をランダムな空きマスへ移動させる。移動先（敵陣に等）を指定しない場合は盤上全体から選ぶ。<br><br>例6：<b>取られる時 → 王将の近くに → 点の低い → 味方の駒を → 生成する</b><br>＝取られる時、最も点の低い味方の駒を複製し、自軍の王将から2マス以内の空きマスに生成する。<br><br>例7：<b>駒を取る時 → 能力を多く保有する → 敵の駒を → 生成する</b><br>＝盤上の敵駒のうち、能力を最も多く持つ駒を選び、その複製をランダムな空きマスに生成する。同数なら候補からランダムに選ぶ。<br><br>射出：<b>敵陣に入った時 → 射出する</b>＝能力の持ち主自身を敵陣方向へ射出。<b>取られる時 → 王将の近くに → 射出する</b>＝自分を敵王将の近くへ射出。<b>移動する時 → 飛車(竜王)を → 自陣に → 射出する</b>＝自軍の飛車をランダムに選び、自陣方向へ射出。射出駒は一直線に飛び、敵駒に当たると双方が体力を1失う。双方が生存した場合は射出駒が衝突地点の直前へ跳ね戻り、体力0の駒は相手の持ち駒になる。王将が撃破されると勝敗が決まる。<br><br>領域進入トリガー：<b>味方が敵陣に入った時</b>（味方が敵陣へ進入）、<b>敵が自陣に入った時</b>（敵が自陣へ進入）、<b>敵陣に入った時</b>（この能力の持ち主から見た敵陣へ、陣営を問わず進入）、<b>自陣に入った時</b>（この能力の持ち主から見た自陣へ、陣営を問わず進入）。陣地の外から中へ移った時に発動し、陣地内での移動では発動しない。駒打ちで陣地内に配置した場合も進入として扱う。</div>
+      </div>
+      <div class="log-wrap">
+        <h3>対局ログ</h3><div class="log" id="log"></div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<div class="modal" id="networkModal"><div class="modal-card">
+  <h2 id="networkTitle">P2P対戦</h2><p id="networkDesc">4文字コードで相手と接続します。インターネット接続が必要です。</p>
+  <div id="hostArea" style="display:none"><div class="code-display" id="roomCode">----</div><p>この4文字コードを相手に伝えてください。相手が接続すると対局が始まります。</p><button class="btn primary" id="copyCode">コードをコピー</button></div>
+  <div id="joinArea" style="display:none"><label class="muted" for="joinCode">相手の4文字コード</label><input id="joinCode" class="field" maxlength="4" autocomplete="off" placeholder="例：A7KQ"/><div class="modal-actions"><button class="btn primary" id="joinButton">接続する</button></div></div>
+  <div id="networkMessage" class="muted" style="margin-top:10px"></div>
+  <div class="modal-actions"><button class="btn" id="hostButton">部屋を作る</button><button class="btn" id="showJoinButton">コードで参加</button><button class="btn danger" id="closeNetwork">閉じる</button></div>
+</div></div>
+<div class="modal" id="promotionModal"><div class="modal-card"><h2>成りますか？</h2><p id="promotionDesc">成ることで移動能力が変化します。</p><div class="modal-actions"><button class="btn primary" id="promoteYes">成る</button><button class="btn" id="promoteNo">成らない</button></div></div></div>
+<div class="modal" id="endModal"><div class="modal-card"><h2 id="endTitle">対局終了</h2><p id="endMessage"></p><div class="modal-actions"><button class="btn primary" id="rematch">もう一局</button><button class="btn" id="closeEnd">閉じる</button></div></div></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const PIECE_INFO = {
+  P:{name:'歩',glyph:'歩',points:1}, L:{name:'香',glyph:'香',points:3}, N:{name:'桂',glyph:'桂',points:4}, S:{name:'銀',glyph:'銀',points:5}, G:{name:'金',glyph:'金',points:6}, B:{name:'角',glyph:'角',points:10}, R:{name:'飛',glyph:'飛',points:10}, K:{name:'王',glyph:'王',points:11}
+};
+const PROMOTED_GLYPH={P:'と',L:'杏',N:'圭',S:'全',B:'馬',R:'龍'};
+const WORDS = [
+ {t:'敵の駒を',r:1,kind:'selector'},{t:'味方の駒を',r:1,kind:'selector'},{t:'ランダム',r:1,kind:'modifier'},{t:'体力回復',r:1,kind:'effect'},{t:'取られる時',r:1,kind:'trigger'},{t:'敵陣に入った時',r:1,kind:'trigger'},{t:'自陣に入った時',r:1,kind:'trigger'},
+ {t:'生成する',r:2,kind:'effect'},{t:'移動させる',r:2,kind:'effect'},{t:'射出する',r:2,kind:'effect'},{t:'罠を設置する',r:3,kind:'effect'},{t:'点の低い',r:2,kind:'modifier'},{t:'能力を多く保有する',r:2,kind:'modifier'},{t:'近い',r:2,kind:'modifier'},{t:'駒を取る時',r:2,kind:'trigger'},{t:'味方が敵陣に入った時',r:2,kind:'trigger'},{t:'敵が自陣に入った時',r:2,kind:'trigger'},
+ {t:'点の高い',r:3,kind:'modifier'},{t:'遠い',r:2,kind:'modifier'},{t:'移動する時',r:3,kind:'trigger'},{t:'王将を',r:3,kind:'selector'},{t:'王将の近くに',r:3,kind:'destination'},{t:'敵陣に',r:3,kind:'destination'},{t:'自陣に',r:3,kind:'destination'},{t:'持ち駒を',r:3,kind:'selector'},{t:'飛車(竜王)を',r:3,kind:'selector'},{t:'角行(竜馬)を',r:3,kind:'selector'}
+];
+let game, mode='local', selectedBoard=null, selectedHand=null, spendSelected=new Set(), pendingMove=null, network={peer:null,conn:null,role:'none',code:'',ready:false}, cpuTimer=null, peerLoadPromise=null;
+
+function makePiece(type,side,extra={}){return {id:'p'+Math.random().toString(36).slice(2,10),type,side,promoted:false,hp:1,abilities:[],...extra};}
+function initialGame(){
+ const board=Array.from({length:9},()=>Array(9).fill(null));
+ const back=['L','N','S','G','K','G','S','N','L'];
+ for(let c=0;c<9;c++){board[0][c]=makePiece(back[c],'w');board[8][c]=makePiece(back[c],'b');board[2][c]=makePiece('P','w');board[6][c]=makePiece('P','b');}
+ board[1][1]=makePiece('R','w');board[1][7]=makePiece('B','w');board[7][1]=makePiece('B','b');board[7][7]=makePiece('R','b');
+ return {board,hands:{b:[],w:[]},turn:'b',drafts:{b:[],w:[]},offers:{b:[],w:[]},vault:{b:[],w:[]},shotEffects:[],traps:[],log:['対局開始。先手の番です。'],winner:null,nextPiece:1,lastMove:null};
+}
+function sideName(s){return s==='draw'?'引き分け':s==='b'?'先手':'後手';}
+function score(p){if(!p)return 0;if(p.type==='K')return 11;if(p.promoted&&['B','R'].includes(p.type))return 12;if(p.promoted)return 6;return PIECE_INFO[p.type].points;}
+function glyph(p){return p.promoted?(PROMOTED_GLYPH[p.type]||PIECE_INFO[p.type].glyph):PIECE_INFO[p.type].glyph;}
+function pieceName(p){return (p.promoted?(PROMOTED_GLYPH[p.type]||'成'+PIECE_INFO[p.type].name):PIECE_INFO[p.type].name);}
+function canAct(side=game.turn){if(game.winner)return false;if(mode==='online')return network.role==='host'?side==='b':network.role==='client'?side==='w':false;if(mode==='cpu')return side==='b';return true;}
+function activeLocalTurn(){return canAct(game.turn);}
+function pushLog(message){game.log.push(message);if(game.log.length>80)game.log.shift();}
+function switchTurn(){if(game.winner)return;game.turn=game.turn==='b'?'w':'b';selectedBoard=null;selectedHand=null;spendSelected.clear();pushLog(sideName(game.turn)+'の番。');}
+function finishTurn(){switchTurn();render();if(mode==='cpu'&&game.turn==='w'&&!game.winner){clearTimeout(cpuTimer);cpuTimer=setTimeout(cpuMove,550);}if(mode==='online'&&network.role==='host')sendSnapshot();}
+function setWinner(side){game.winner=side;if(side==='draw'){pushLog('引き分け。');render();$('winner').style.display='block';$('winner').textContent='引き分け！ 両王将が同時に撃破されました。';$('endTitle').textContent='引き分け';$('endMessage').textContent='両王将が同時に撃破されました。';}else{pushLog(sideName(side)+'の勝利。');render();$('winner').style.display='block';$('winner').textContent=sideName(side)+'の勝利！ 王将を取りました。';$('endTitle').textContent=sideName(side)+'の勝利';$('endMessage').textContent='対局が終了しました。';}$('endModal').classList.add('show');}
+function clone(obj){return JSON.parse(JSON.stringify(obj));}
+function inBoard(r,c){return r>=0&&r<9&&c>=0&&c<9;}
+function dir(side){return side==='b'?-1:1;}
+function pathClear(r,c,tr,tc){const dr=Math.sign(tr-r),dc=Math.sign(tc-c);let y=r+dr,x=c+dc;while(y!==tr||x!==tc){if(game.board[y][x])return false;y+=dr;x+=dc;}return true;}
+function movePattern(p,r,c,tr,tc){const dy=tr-r,dx=tc-c,d=dir(p.side),ay=Math.abs(dy),ax=Math.abs(dx);if(!dy&&!dx)return false;
+ const gold=()=> (dy===d&&ax<=1)||(dy===0&&ax===1)||(dy===-d&&dx===0);
+ if(p.promoted&&['P','L','N','S'].includes(p.type))return gold();
+ if(p.type==='K')return Math.max(ay,ax)===1;
+ if(p.type==='G'||p.promoted&&['P','L','N','S'].includes(p.type))return gold();
+ if(p.type==='P')return dy===d&&dx===0;
+ if(p.type==='L')return dx===0&&dy*d>0&&pathClear(r,c,tr,tc);
+ if(p.type==='N')return dy===2*d&&ax===1;
+ if(p.type==='S')return (dy===d&&ax<=1)||(dy===-d&&ax===1);
+ if(p.type==='B')return (ay===ax&&pathClear(r,c,tr,tc))||(p.promoted&&((ay===1&&dx===0)||(ax===1&&dy===0)));
+ if(p.type==='R')return ((dy===0||dx===0)&&pathClear(r,c,tr,tc))||(p.promoted&&ay===1&&ax===1);
+ return false;
+}
+function legalDestinations(r,c,p){const out=[];for(let tr=0;tr<9;tr++)for(let tc=0;tc<9;tc++){const target=game.board[tr][tc];if((!target||target.side!==p.side)&&movePattern(p,r,c,tr,tc))out.push([tr,tc]);}return out;}
+function canPromote(p,fromR,toR){if(p.promoted||!['P','L','N','S','B','R'].includes(p.type))return false;const zone=p.side==='b'?toR<=2:toR>=6;const was=p.side==='b'?fromR<=2:fromR>=6;return zone||was;}
+function mustPromote(p,toR){const last=p.side==='b'?0:8,near=p.side==='b'?toR<=1:toR>=7;if((p.type==='P'||p.type==='L')&&toR===last)return true;if(p.type==='N'&&near)return true;return false;}
+function dropAllowed(piece,r,c,side){if(game.board[r][c])return false;if((piece.type==='P'||piece.type==='L')&&((side==='b'&&r===0)||(side==='w'&&r===8)))return false;if(piece.type==='N'&&((side==='b'&&r<=1)||(side==='w'&&r>=7)))return false;if(piece.type==='P'&&!piece.promoted){for(let rr=0;rr<9;rr++){const q=game.board[rr][c];if(q&&q.side===side&&q.type==='P'&&!q.promoted)return false;}}return true;}
+function randomEmpty(zone=null,ownerSide='b',nearKing=false){
+ let cells=[];
+ for(let r=0;r<9;r++)for(let c=0;c<9;c++){
+   if(game.board[r][c])continue;
+   if(zone==='enemy' && !(ownerSide==='b'?r<=2:r>=6))continue;
+   if(zone==='self' && !(ownerSide==='b'?r>=6:r<=2))continue;
+   cells.push([r,c]);
+ }
+ if(nearKing){const k=findKing(ownerSide);if(!k)return null;cells=cells.filter(([r,c])=>Math.max(Math.abs(r-k.r),Math.abs(c-k.c))<=2);if(!cells.length)return null;}
+ if(!cells.length){for(let r=0;r<9;r++)for(let c=0;c<9;c++)if(!game.board[r][c])cells.push([r,c]);}
+ return cells.length?cells[Math.floor(Math.random()*cells.length)]:null;
+}
+function findKing(side){for(let r=0;r<9;r++)for(let c=0;c<9;c++){const p=game.board[r][c];if(p&&p.side===side&&p.type==='K')return {r,c,p};}return null;}
+
+function parseAbility(tokens){
+ const triggers=tokens.filter(t=>['移動する時','駒を取る時','取られる時','味方が敵陣に入った時','敵が自陣に入った時','敵陣に入った時','自陣に入った時'].includes(t));
+ const effects=tokens.filter(t=>['体力回復','生成する','移動させる','射出する','罠を設置する'].includes(t));
+ if(triggers.length!==1)return {ok:false,message:'条件語を1つ入れてください。'};
+ const trigger=triggers[0],ti=tokens.indexOf(trigger),trapIndex=tokens.indexOf('罠を設置する'),isTrap=trapIndex>=0;
+ if(isTrap){
+   if(effects.length!==2||trapIndex!==tokens.lastIndexOf('罠を設置する'))return {ok:false,message:'罠には「罠を設置する」と、その罠が発動する効果を1つ組み合わせてください。'};
+   const inner=effects.find(e=>e!=='罠を設置する');
+   if(!inner||!['体力回復','生成する','移動させる','射出する'].includes(inner))return {ok:false,message:'罠の効果には「体力回復」「生成する」「移動させる」「射出する」のいずれかを指定してください。'};
+   const ei=tokens.indexOf(inner);if(ti>ei||ei>trapIndex)return {ok:false,message:'条件語→罠の効果→罠を設置する、の順に並べてください。'};
+   const body=tokens.slice(ti+1,ei), selectors=['敵の駒を','味方の駒を','王将を','持ち駒を','飛車(竜王)を','角行(竜馬)を'];
+   const target=body.find(t=>selectors.includes(t))||null;
+   const mods=body.filter(t=>['ランダム','点の低い','点の高い','近い','遠い','能力を多く保有する'].includes(t));
+   const dests=body.filter(t=>['敵陣に','自陣に','王将の近くに'].includes(t));
+   if(body.filter(t=>selectors.includes(t)).length>1||mods.filter(t=>t!=='ランダム').length>1||dests.length>1)return {ok:false,message:'罠の効果対象・条件・設置場所を整理してください。'};
+   if((inner==='生成する'||inner==='体力回復')&&!target)return {ok:false,message:`${inner}の罠には「味方の駒を」などの対象語が必要です。`};
+   if(inner==='移動させる'&&!target)return {ok:false,message:'移動させる罠には移動対象（敵の駒を等）が必要です。'};
+   if((inner==='射出する'||inner==='移動させる')&&target==='持ち駒を')return {ok:false,message:'持ち駒は盤上にいないため、この罠の対象にはできません。'};
+   return {ok:true,trigger,effect:'罠を設置する',trapEffect:inner,trapTarget:target,trapModifier:mods.find(t=>t!=='ランダム')||null,trapRandom:mods.includes('ランダム'),trapDest:dests[0]||null,text:tokens.join('')};
+ }
+ if(effects.length!==1)return {ok:false,message:'効果語を1つ入れてください。'};
+ const ei=tokens.indexOf(effects[0]);if(ti>ei)return {ok:false,message:'条件語は効果語より前に置いてください。'};
+ const selectors=['敵の駒を','味方の駒を','王将を','持ち駒を','飛車(竜王)を','角行(竜馬)を'];
+ const before=tokens.slice(0,ti).filter(t=>selectors.includes(t));const after=tokens.slice(ti+1,ei).filter(t=>selectors.includes(t));
+ if(before.length>1||after.length>1)return {ok:false,message:'発動対象・効果対象はそれぞれ1つまでです。'};
+ const modifiers=tokens.filter(t=>['ランダム','点の低い','点の高い','近い','遠い','能力を多く保有する'].includes(t));
+ if(tokens.includes('点の低い')&&tokens.includes('点の高い'))return {ok:false,message:'「点の低い」と「点の高い」は同時に使えません。'};
+ const dests=tokens.filter(t=>['敵陣に','自陣に','王将の近くに'].includes(t));if(dests.length>1)return {ok:false,message:'移動先の指定は1つまでです。'};
+ const effect=effects[0],watch=before[0]||null,target=after[0]||null,dest=dests[0]||null;
+ if(effect==='体力回復'&&!target&&!watch)return {ok:false,message:'体力回復には対象語（味方の駒を等）を加えてください。'};
+ if(effect==='生成する'&&!target)return {ok:false,message:'生成する対象（味方の駒を等）を加えてください。'};
+ if(effect==='移動させる'&&!watch&&!target)return {ok:false,message:'移動させるには移動対象（敵の駒を等）が必要です。'};
+ if(effect!=='移動させる'&&effect!=='生成する'&&effect!=='射出する'&&dest)return {ok:false,message:'位置指定は移動・生成・射出・罠の効果と組み合わせてください。'};
+ if(effect==='射出する'&&target==='持ち駒を')return {ok:false,message:'持ち駒は盤上にいないため射出できません。'};
+ if(tokens.filter(t=>t==='ランダム').length>1)return {ok:false,message:'「ランダム」は1枚までです。'};
+ if(tokens.filter(t=>['点の低い','点の高い','近い','遠い','能力を多く保有する'].includes(t)).length>1)return {ok:false,message:'選択条件（点の低い等）は1つまでです。'};
+ return {ok:true,trigger,effect,watch,target,dest,modifier:modifiers.find(t=>t!=='ランダム')||null,random:tokens.includes('ランダム'),text:tokens.join('')};
+}
+function selectorMatch(p,sel,ownerSide,location){if(!p)return false;if(!sel)return true;
+ if(sel==='敵の駒を')return p.side!==ownerSide;
+ if(sel==='味方の駒を')return p.side===ownerSide;
+ if(sel==='王将を')return p.type==='K';
+ if(sel==='持ち駒を')return location==='hand'&&p.side===ownerSide;
+ if(sel==='飛車(竜王)を')return p.type==='R';
+ if(sel==='角行(竜馬)を')return p.type==='B';return false;}
+function allOwnedPieces(side,includeHands=true){const out=[];for(let r=0;r<9;r++)for(let c=0;c<9;c++){const p=game.board[r][c];if(p&&p.side===side)out.push({p,r,c,location:'board'});}if(includeHands)for(const p of game.hands[side])out.push({p,r:null,c:null,location:'hand'});return out;}
+function chooseCandidate(list,ability,holder){if(!list.length)return null;const mod=ability.modifier;if(mod==='点の低い'){list.sort((a,b)=>score(a.p)-score(b.p));return list[0];}if(mod==='点の高い'){list.sort((a,b)=>score(b.p)-score(a.p));return list[0];}if(mod==='近い'&&holder.r!=null){list.sort((a,b)=>distance(a,holder)-distance(b,holder));return list[0];}if(mod==='能力を多く保有する'){const qualified=list.filter(item=>(item.p.abilities||[]).length>0);if(!qualified.length)return null;const maxCount=Math.max(...qualified.map(item=>(item.p.abilities||[]).length));const top=qualified.filter(item=>(item.p.abilities||[]).length===maxCount);return top[Math.floor(Math.random()*top.length)];}return list[Math.floor(Math.random()*list.length)];}
+function distance(a,b){if(a.r==null||b.r==null)return 99;return Math.abs(a.r-b.r)+Math.abs(a.c-b.c);}
+function findAbilityTargets(ability,holder,boardOnly=false){let pool=[];for(const side of ['b','w'])for(const item of allOwnedPieces(side,!boardOnly)){if(!selectorMatch(item.p,ability.target,holder.p.side,item.location))continue;if(ability.target==='敵の駒を'&&item.p.side===holder.p.side)continue;if(ability.target==='味方の駒を'&&item.p.side!==holder.p.side)continue;pool.push(item);}return pool;}
+function inEnemyCampForSide(row,side){return side==='b'?row<=2:row>=6;}
+function inOwnCampForSide(row,side){return side==='b'?row>=6:row<=2;}
+function triggerMatches(ability,holder,event,actor,context={}){
+ const trigger=ability.trigger;
+ const zoneTriggers=['味方が敵陣に入った時','敵が自陣に入った時','敵陣に入った時','自陣に入った時'];
+ if(zoneTriggers.includes(trigger)){
+   if(event!=='enterZone')return false;
+   const toRow=context.to?.r??actor.r,fromRow=context.from?.r??null,side=holder.p.side;
+   const enteredEnemy=toRow!=null&&inEnemyCampForSide(toRow,side)&&(fromRow==null||!inEnemyCampForSide(fromRow,side));
+   const enteredOwn=toRow!=null&&inOwnCampForSide(toRow,side)&&(fromRow==null||!inOwnCampForSide(fromRow,side));
+   if(trigger==='味方が敵陣に入った時')return actor.p.side===side&&enteredEnemy;
+   if(trigger==='敵が自陣に入った時')return actor.p.side!==side&&enteredOwn;
+   if(trigger==='敵陣に入った時')return enteredEnemy;
+   if(trigger==='自陣に入った時')return enteredOwn;
+ }
+ const want=trigger==='移動する時'?'move':trigger==='駒を取る時'?'capture':trigger==='取られる時'?'taken':null;
+ if(want!==event)return false;
+ if(ability.watch)return selectorMatch(actor.p,ability.watch,holder.p.side,actor.location||'board');
+ return actor.p.id===holder.p.id;
+}
+function linePathBetween(start,end){
+ // Bresenham line: a visually straight sequence of board cells, excluding the start.
+ let x0=start.c,y0=start.r,x1=end.c,y1=end.r;const points=[];
+ const dx=Math.abs(x1-x0),sx=x0<x1?1:-1,dy=-Math.abs(y1-y0),sy=y0<y1?1:-1;let err=dx+dy;
+ while(!(x0===x1&&y0===y1)){
+   const e2=2*err;if(e2>=dy){err+=dy;x0+=sx;}if(e2<=dx){err+=dx;y0+=sy;}
+   if(inBoard(y0,x0))points.push({r:y0,c:x0});else break;
+ }
+ return points;
+}
+function getShotPath(start,piece,ability){
+ const dest=ability.dest;
+ if(dest==='王将の近くに'){
+   const king=findKing(piece.side==='b'?'w':'b');
+   if(king){
+     const options=[];
+     for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){
+       if(!dr&&!dc)continue;const r=king.r+dr,c=king.c+dc;
+       if(!inBoard(r,c)||(r===start.r&&c===start.c))continue;
+       const path=linePathBetween(start,{r,c});
+       if(path.length)options.push({path,length:path.length,endpoint:{r,c}});
+     }
+     if(options.length){
+       options.sort((a,b)=>a.length-b.length);const shortest=options[0].length;
+       const pool=options.filter(o=>o.length===shortest);return pool[Math.floor(Math.random()*pool.length)].path;
+     }
+   }
+ }
+ let step;
+ if(dest==='自陣に'||(!dest&&ability.trigger==='自陣に入った時'))step=-dir(piece.side);
+ else step=dir(piece.side); // enemy camp is the default direction.
+ const path=[];for(let r=start.r+step;inBoard(r,start.c);r+=step)path.push({r,c:start.c});return path;
+}
+function giveDefeatedPiece(piece,recipientSide){
+ if(piece.type==='K')return;
+ game.hands[recipientSide].push({...piece,side:recipientSide,promoted:false,hp:1});
+}
+function addShotEffect(from,impact,to,piece,hit){
+ if(!game.shotEffects)game.shotEffects=[];
+ game.shotEffects.push({id:'shot-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),from:{...from},impact:impact?{...impact}:null,to:to?{...to}:null,glyph:glyph(piece),pieceName:pieceName(piece),side:piece.side,hit:!!hit});
+ if(game.shotEffects.length>8)game.shotEffects.splice(0,game.shotEffects.length-8);
+}
+function launchPiece(pieceId,ability,holder){
+ const live=findBoardPiece(pieceId);if(!live)return false;
+ const projectile=live.p,from={r:live.r,c:live.c};
+ const path=getShotPath(from,projectile,ability);let lastEmpty={...from},collision=null,blockedBy=null;
+ for(const cell of path){
+   const occupant=game.board[cell.r][cell.c];
+   if(occupant){if(occupant.side!==projectile.side)collision={...cell,p:occupant};else blockedBy={...cell,p:occupant};break;}
+   lastEmpty={...cell};
+ }
+ let impact=collision?{r:collision.r,c:collision.c}:null,finalPos=null,projectileDead=false,targetDead=false;
+ const projectileName=pieceName(projectile);
+ // Remove the projectile from its original square before placing its final position.
+ if(game.board[from.r][from.c]?.id===projectile.id)game.board[from.r][from.c]=null;
+ if(collision){
+   const victim=collision.p,victimName=pieceName(victim);
+   projectile.hp=Math.max(0,(projectile.hp||1)-1);victim.hp=Math.max(0,(victim.hp||1)-1);
+   projectileDead=projectile.hp<=0;targetDead=victim.hp<=0;
+   if(targetDead&&game.board[collision.r][collision.c]?.id===victim.id)game.board[collision.r][collision.c]=null;
+   if(projectileDead){
+     if(projectile.type!=='K')giveDefeatedPiece(projectile,victim.side);
+   }else if(targetDead){
+     game.board[collision.r][collision.c]=projectile;finalPos={r:collision.r,c:collision.c};
+   }else{
+     // Both survive: the projectile rebounds to the last empty square before impact.
+     const landing=lastEmpty;
+     if(!game.board[landing.r][landing.c])game.board[landing.r][landing.c]=projectile;
+     finalPos={...landing};
+   }
+   if(targetDead&&victim.type!=='K')giveDefeatedPiece(victim,projectile.side);
+   pushLog(`${projectileName}が${victimName}に衝突！双方の体力が1減少。`);
+   if(projectileDead)pushLog(`${projectileName}は撃破された。`);
+   if(targetDead)pushLog(`${victimName}は撃破された。`);
+   if(!projectileDead&&!targetDead)pushLog(`${projectileName}は反動で衝突地点の手前に戻った。`);
+   addShotEffect(from,impact,finalPos,projectile,true);
+   if(projectile.type==='K'&&projectileDead&&victim.type==='K'&&targetDead){setWinner('draw');}
+   else if(projectile.type==='K'&&projectileDead){setWinner(victim.side);}
+   else if(victim.type==='K'&&targetDead){setWinner(projectile.side);}
+ }else{
+   const landing=lastEmpty;
+   if(!game.board[landing.r][landing.c])game.board[landing.r][landing.c]=projectile;
+   finalPos={...landing};
+   if(blockedBy)pushLog(`${projectileName}は味方の${pieceName(blockedBy.p)}に阻まれた。`);
+   else if(finalPos.r===from.r&&finalPos.c===from.c)pushLog(`${projectileName}は射出されたが、進路がなかった。`);
+   else pushLog(`${projectileName}が一直線に射出された！`);
+   addShotEffect(from,null,finalPos,projectile,false);
+ }
+ if(finalPos&&findBoardPiece(projectile.id))triggerTrapAt(finalPos.r,finalPos.c,projectile);
+ return {moved:!!(finalPos&&(finalPos.r!==from.r||finalPos.c!==from.c)),dead:projectileDead,hit:!!collision};
+}
+function findShotTarget(ability,holder){
+ if(!ability.target)return findBoardPiece(holder.p.id);
+ const pool=findAbilityTargets(ability,holder,true).filter(item=>{
+   if(ability.target==='敵の駒を')return item.p.side!==holder.p.side;
+   return item.p.side===holder.p.side;
+ });
+ const chosen=chooseCandidate(pool,ability,holder);return chosen?findBoardPiece(chosen.p.id):null;
+}
+function installTrap(ability,holder,context={}){
+ let pos=null;
+ if(ability.trigger==='移動する時'&&context.from&&!context.to?.same){pos=[context.from.r,context.from.c];}
+ else if(ability.trapDest==='敵陣に')pos=randomEmpty('enemy',holder.p.side);
+ else if(ability.trapDest==='自陣に')pos=randomEmpty('self',holder.p.side);
+ else if(ability.trapDest==='王将の近くに')pos=randomEmpty(null,holder.p.side,true);
+ else if(context.from)pos=[context.from.r,context.from.c];
+ if(!pos){pushLog(`${pieceName(holder.p)}の能力：罠を設置できる場所がなかった。`);return;}
+ if(game.board[pos[0]][pos[1]]){pushLog(`${pieceName(holder.p)}の能力：罠の設置地点が埋まっていた。`);return;}
+ if(!game.traps)game.traps=[];
+ game.traps.push({id:'trap-'+Math.random().toString(36).slice(2,10),ownerSide:holder.p.side,r:pos[0],c:pos[1],effect:ability.trapEffect,target:ability.trapTarget,modifier:ability.trapModifier,random:ability.trapRandom,dest:ability.trapDest||null});
+ pushLog(`${pieceName(holder.p)}が${pos[0]+1}段${pos[1]+1}筋に罠を設置した。`);
+}
+function triggerTrapAt(r,c,steppingPiece){
+ const traps=game.traps||[];const index=traps.findIndex(t=>t.r===r&&t.c===c);if(index<0||!steppingPiece)return false;
+ const trap=traps.splice(index,1)[0];pushLog(`${pieceName(steppingPiece)}が罠を踏んだ！`);
+ const holder={p:steppingPiece,r,c};
+ const ability={effect:trap.effect,target:trap.target,modifier:trap.modifier,random:trap.random,dest:trap.dest};
+ if(trap.effect==='体力回復'){
+   const pool=findAbilityTargets(ability,holder,true);const chosen=chooseCandidate(pool,ability,holder);
+   if(chosen){chosen.p.hp=Math.min(3,(chosen.p.hp||1)+1);pushLog(`罠が${pieceName(chosen.p)}の体力を1回復した。`);}
+   else pushLog('罠は発動したが、回復対象が見つからなかった。');
+ }else if(trap.effect==='生成する'){
+   const pool=findAbilityTargets(ability,holder,true);const chosen=chooseCandidate(pool,ability,holder);
+   if(chosen){const copy=clone(chosen.p);copy.id='p'+Math.random().toString(36).slice(2,10);copy.side=steppingPiece.side;const zone=trap.dest==='敵陣に'?'enemy':trap.dest==='自陣に'?'self':null;const pos=randomEmpty(zone,steppingPiece.side,trap.dest==='王将の近くに');if(pos){game.board[pos[0]][pos[1]]=copy;pushLog(`罠が${pieceName(chosen.p)}を複製し、${pos[0]+1}段${pos[1]+1}筋に生成した。`);}else pushLog('罠は発動したが、生成できる空きマスがなかった。');}
+   else pushLog('罠は発動したが、複製対象が見つからなかった。');
+ }else if(trap.effect==='移動させる'){
+   const pool=findAbilityTargets(ability,holder,true);const chosen=chooseCandidate(pool,ability,holder);
+   if(chosen){const zone=trap.dest==='敵陣に'?'enemy':trap.dest==='自陣に'?'self':null;const pos=randomEmpty(zone,steppingPiece.side,trap.dest==='王将の近くに');if(pos){game.board[chosen.r][chosen.c]=null;game.board[pos[0]][pos[1]]=chosen.p;pushLog(`罠が${pieceName(chosen.p)}を移動させた。`);triggerTrapAt(pos[0],pos[1],chosen.p);}else pushLog('罠は発動したが、移動先がなかった。');}
+   else pushLog('罠は発動したが、移動対象が見つからなかった。');
+ }else if(trap.effect==='射出する'){
+   const target=trap.target?chooseCandidate(findAbilityTargets(ability,holder,true),ability,holder):{p:steppingPiece};
+   if(target){const live=findBoardPiece(target.p.id);if(live){const result=launchPiece(live.p.id,{dest:trap.dest||null,trigger:'trap'},holder);if(result)pushLog(`${pieceName(live.p)}が罠によって射出された！`);}}
+   else pushLog('罠は発動したが、射出対象が見つからなかった。');
+ }else pushLog('罠の効果を解決できなかった。');
+ return true;
+}
+function resolveAbilities(event,actorPiece,actorPos,context={}){
+ const actor={p:actorPiece,r:actorPos?.r??null,c:actorPos?.c??null,location:actorPos?'board':'hand'};
+ const holders=[];for(let r=0;r<9;r++)for(let c=0;c<9;c++){const p=game.board[r][c];if(p)for(const a of p.abilities||[])holders.push({p,r,c,a});}
+ for(const holder of holders){if(game.winner)break;const liveHolder=findBoardPiece(holder.p.id);if(!liveHolder)continue;holder.r=liveHolder.r;holder.c=liveHolder.c;if(!triggerMatches(holder.a,holder,event,actor,context))continue;const a=holder.a;
+   if(a.effect==='罠を設置する'){installTrap(a,holder,context);}
+   else if(a.effect==='体力回復'){
+     let targets=a.target?findAbilityTargets(a,holder):[{p:holder.p,r:holder.r,c:holder.c,location:'board'}];const chosen=chooseCandidate(targets,a,holder);if(chosen){chosen.p.hp=Math.min(3,(chosen.p.hp||1)+1);pushLog(`${pieceName(holder.p)}の能力：${pieceName(chosen.p)}の体力+1。`);}
+   }else if(a.effect==='生成する'){
+     const chosen=chooseCandidate(findAbilityTargets(a,holder,a.modifier==='能力を多く保有する'),a,holder);if(chosen){const copy=clone(chosen.p);copy.id='p'+Math.random().toString(36).slice(2,10);copy.side=chosen.p.side;const zone=a.dest==='敵陣に'?'enemy':a.dest==='自陣に'?'self':null;const near=a.dest==='王将の近くに';const pos=randomEmpty(zone,holder.p.side,near);if(pos){game.board[pos[0]][pos[1]]=copy;pushLog(`${pieceName(holder.p)}の能力：${pieceName(copy)}を${a.dest==='王将の近くに'?'王将の近くに':''}生成。`);}else if(near){pushLog(`${pieceName(holder.p)}の能力：王将の近くに空きマスがなく、生成できなかった。`);}}else if(a.modifier==='能力を多く保有する'){pushLog(`${pieceName(holder.p)}の能力：能力を持つ敵駒がいないため、生成できなかった。`);}
+   }else if(a.effect==='射出する'){
+     const chosen=findShotTarget(a,holder);
+     if(chosen){const result=launchPiece(chosen.p.id,a,holder);if(result){const destination=a.dest==='王将の近くに'?'敵王将の近く':a.dest==='自陣に'?'自陣方向':a.dest==='敵陣に'?'敵陣方向':a.trigger==='敵陣に入った時'?'敵陣方向':a.trigger==='自陣に入った時'?'自陣方向':'前方';pushLog(`${pieceName(chosen.p)}を${destination}へ射出。`);}}
+     else pushLog(`${pieceName(holder.p)}の能力：射出できる駒が見つからなかった。`);
+   }else if(a.effect==='移動させる'){
+     let current=null;
+     if(a.target){
+       // 「駒を取る時＋敵の駒を」は、ランダム指定がなければ今まさに取る駒を指す。
+       if(event==='capture'&&a.target==='敵の駒を'&&!a.random&&!a.modifier&&context.capturedPiece){
+         const captured=findBoardPiece(context.capturedPiece.id);
+         if(captured)current=captured;
+       }else{
+         const chosen=chooseCandidate(findAbilityTargets(a,holder,true),a,holder);
+         if(chosen&&chosen.location==='board')current=findBoardPiece(chosen.p.id);
+       }
+     }else current=findBoardPiece(actorPiece.id);
+     if(current){const zone=a.dest==='敵陣に'?'enemy':a.dest==='自陣に'?'self':null;const near=a.dest==='王将の近くに';const pos=randomEmpty(zone,holder.p.side,near);if(pos){game.board[current.r][current.c]=null;game.board[pos[0]][pos[1]]=current.p;pushLog(`${pieceName(holder.p)}の能力：${pieceName(current.p)}を${a.dest||'別のマスへ'}移動。`);triggerTrapAt(pos[0],pos[1],current.p);}}
+   }
+ }
+}
+function doMove(fromR,fromC,toR,toC,promote=false){
+ const p=game.board[fromR]?.[fromC];if(!p||p.side!==game.turn||!movePattern(p,fromR,fromC,toR,toC))return false;
+ const target=game.board[toR][toC];if(target&&target.side===p.side)return false;
+ if(target){
+   resolveAbilities('taken',target,{r:toR,c:toC});
+   if(game.winner)return true;
+   const currentTarget=findBoardPiece(target.id);
+   if(!currentTarget){pushLog(`${pieceName(target)}は能力の射出中に盤上からいなくなった。`);finishTurn();return true;}
+   // A "取られる時" ability may rescue or redirect the piece before capture.
+   if(currentTarget&&(currentTarget.r!==toR||currentTarget.c!==toC)){
+     pushLog(`${pieceName(target)}は能力で捕獲を回避した。`);finishTurn();return true;
+   }
+   if(currentTarget.p.hp>1){currentTarget.p.hp=Math.max(1,currentTarget.p.hp-1);pushLog(`${pieceName(currentTarget.p)}は体力を1失い、捕獲を耐えた。`);finishTurn();return true;}
+   // Capture-trigger abilities resolve while the captured enemy piece is still on the board.
+   resolveAbilities('capture',p,{r:fromR,c:fromC},{capturedPiece:target});
+   if(game.winner)return true;
+   const currentAttacker=findBoardPiece(p.id);
+   if(!currentAttacker||currentAttacker.r!==fromR||currentAttacker.c!==fromC){pushLog(`${pieceName(p)}は能力で射出され、捕獲動作を中断した。`);finishTurn();return true;}
+   const afterCaptureAbility=findBoardPiece(target.id);
+   if(!afterCaptureAbility||afterCaptureAbility.r!==toR||afterCaptureAbility.c!==toC){
+     pushLog(`${pieceName(target)}は能力で移動し、捕獲を回避した。`);finishTurn();return true;
+   }
+   if(target.type==='K'){game.board[fromR][fromC]=null;setWinner(p.side);return true;}
+   game.hands[p.side].push({...target,side:p.side,promoted:false});game.board[toR][toC]=null;pushLog(`${sideName(p.side)}が${pieceName(target)}を捕獲。能力は持ち駒に残る。`);
+ }
+ game.board[fromR][fromC]=null;game.board[toR][toC]=p;
+ if(promote)p.promoted=true;
+ game.lastMove={from:[fromR,fromC],to:[toR,toC]};
+ const currentMover=findBoardPiece(p.id);
+ if(currentMover){
+   resolveAbilities('move',p,{r:currentMover.r,c:currentMover.c},{from:{r:fromR,c:fromC},to:{r:currentMover.r,c:currentMover.c}});
+   resolveAbilities('enterZone',p,{r:currentMover.r,c:currentMover.c},{from:{r:fromR,c:fromC},to:{r:currentMover.r,c:currentMover.c}});
+   const landed=findBoardPiece(p.id);if(landed)triggerTrapAt(landed.r,landed.c,landed.p);
+ }
+ if(!game.winner)finishTurn();return true;
+}
+function doDrop(pieceId,r,c){const idx=game.hands[game.turn].findIndex(p=>p.id===pieceId);if(idx<0)return false;const p=game.hands[game.turn][idx];if(!dropAllowed(p,r,c,game.turn))return false;game.hands[game.turn].splice(idx,1);p.side=game.turn;p.promoted=false;game.board[r][c]=p;pushLog(`${sideName(game.turn)}が${pieceName(p)}を打った。`);resolveAbilities('move',p,{r,c},{from:null,to:{r,c}});resolveAbilities('enterZone',p,{r,c},{from:null,to:{r,c}});const landed=findBoardPiece(p.id);if(landed)triggerTrapAt(landed.r,landed.c,landed.p);finishTurn();return true;}
+function makeOffer(total){const weights=total>=10?[.1,.25,.65]:total>=7?[.15,.35,.5]:total>=4?[.4,.6,0]:[1,0,0];const chosen=[];for(let i=0;i<3;i++){let pool=WORDS.filter(w=>!chosen.includes(w.t)&&Math.random()<1);const roll=Math.random(),rank=roll<weights[0]?1:roll<weights[0]+weights[1]?2:3;let set=pool.filter(w=>w.r===rank);if(!set.length)set=pool.filter(w=>w.r<=Math.max(1,rank));if(!set.length)set=pool;const word=set[Math.floor(Math.random()*set.length)];if(word&&!chosen.includes(word.t))chosen.push(word.t);}
+ while(chosen.length<3){const w=WORDS[Math.floor(Math.random()*WORDS.length)].t;if(!chosen.includes(w))chosen.push(w);}return chosen;
+}
+function applyAction(action,remote=false){
+ if(action.type==='debugAddWord'||action.type==='debugClearDraft'){
+   if(mode!=='debug')return false;
+   if(action.type==='debugAddWord'){
+     const card=WORDS.find(w=>w.t===action.word);if(!card)return false;
+     game.drafts[game.turn].push(card.t);pushLog(`DEBUG：単語「${card.t}」を文章に追加。`);return true;
+   }
+   game.drafts[game.turn]=[];pushLog('DEBUG：組み立て中の文章を消去。');return true;
+ }
+ if(game.winner)return false;if(remote&&mode==='online'&&game.turn!=='w')return false;
+ if(action.type==='spend'){
+   const ids=action.ids||[];const hand=game.hands[game.turn];const picks=ids.map(id=>hand.find(p=>p.id===id)).filter(Boolean);if(!picks.length||picks.length!==ids.length)return false;if((game.offers[game.turn]||[]).length)return false;const total=picks.reduce((s,p)=>s+score(p),0);for(const id of ids){const i=hand.findIndex(p=>p.id===id);if(i>=0)hand.splice(i,1);}game.offers[game.turn]=makeOffer(total);pushLog(`${sideName(game.turn)}が持ち駒を消耗（${total}点）し、単語カードを引いた。`);return true;
+ }
+ if(action.type==='chooseWord'||action.type==='storeWord'){
+   const offer=game.offers[game.turn]||[];if(!offer[action.index])return false;const word=offer[action.index];if(action.type==='storeWord'){game.vault[game.turn].push(word);pushLog(`単語カード「${word}」をことば保管庫に保管。`);}else{game.drafts[game.turn].push(word);pushLog(`単語カード「${word}」を獲得。`);}game.offers[game.turn]=[];return true;
+ }
+ if(action.type==='useStored'){const vault=game.vault[game.turn]||[];if(action.index<0||action.index>=vault.length)return false;const [word]=vault.splice(action.index,1);game.drafts[game.turn].push(word);pushLog(`保管庫から「${word}」を取り出した。`);return true;}
+ if(action.type==='discardStored'){const vault=game.vault[game.turn]||[];if(action.index<0||action.index>=vault.length)return false;vault.splice(action.index,1);return true;}
+ if(action.type==='storeDraftWord'){const d=game.drafts[game.turn];if(action.index<0||action.index>=d.length)return false;const [word]=d.splice(action.index,1);game.vault[game.turn].push(word);pushLog(`文章から「${word}」をことば保管庫へ移した。`);return true;}
+ if(action.type==='removeWord'){const d=game.drafts[game.turn];if(action.index<0||action.index>=d.length)return false;d.splice(action.index,1);return true;}
+ if(action.type==='moveWord'){const d=game.drafts[game.turn];if(action.from<0||action.from>=d.length||action.to<0||action.to>=d.length)return false;const [word]=d.splice(action.from,1);d.splice(action.to,0,word);return true;}
+ if(action.type==='assign'){
+   const piece=findBoardPiece(action.pieceId);if(!piece||piece.p.side!==game.turn)return false;const draft=game.drafts[game.turn];const parsed=parseAbility(draft);if(!parsed.ok)return false;piece.p.abilities.push({...parsed,ownerPieceId:piece.p.id,createdBy:game.turn});game.drafts[game.turn]=[];pushLog(`${pieceName(piece.p)}に能力を付与：「${parsed.text}」。`);return true;
+ }
+ if(action.type==='move')return doMove(action.fr,action.fc,action.tr,action.tc,!!action.promote);
+ if(action.type==='drop')return doDrop(action.pieceId,action.r,action.c);
+ return false;
+}
+function dispatch(action){if(!activeLocalTurn())return;if(mode==='online'&&network.role==='client'){if(network.conn&&network.ready)network.conn.send({type:'action',action});return;}const changed=applyAction(action,false);if(changed){render();if(mode==='online'&&network.role==='host')sendSnapshot();}}
+function findBoardPiece(id){for(let r=0;r<9;r++)for(let c=0;c<9;c++){const p=game.board[r][c];if(p&&p.id===id)return {p,r,c};}return null;}
+let lastLocalWhiteView=null;
+function updateLocalOrientation(){
+ const whiteView=mode==='local'&&!!game&&game.turn==='w';
+ const changed=lastLocalWhiteView!==whiteView;
+ lastLocalWhiteView=whiteView;
+ $('appRoot')?.classList.toggle('local-white-view',whiteView);
+ document.body.classList.toggle('local-white-view',whiteView);
+ if($('blackSeatLabel'))$('blackSeatLabel').textContent=whiteView?'▲ 先手（上側）':'▲ 先手（下側）';
+ if($('whiteSeatLabel'))$('whiteSeatLabel').textContent=whiteView?'後手（下側） ▽':'後手（上側） ▽';
+ if($('board'))$('board').setAttribute('aria-label',whiteView?'後手側から見た将棋盤':'先手側から見た将棋盤');
+ if(changed)requestAnimationFrame(()=>{
+   const scroller=document.scrollingElement;
+   if(scroller){const max=Math.max(0,scroller.scrollHeight-window.innerHeight);scroller.scrollTop=whiteView?max:0;}
+ });
+}
+function render(){updateLocalOrientation();renderBoard();renderHands();renderPieceDetail();renderWorkshop();renderLog();const banner=$('turnBanner');banner.className='turn-banner '+(game.turn==='w'?'white':'');$('turnText').textContent=sideName(game.turn)+'の番';$('statusText').textContent=game.winner?(game.winner==='draw'?'引き分け':sideName(game.winner)+'の勝利'):sideName(game.turn)+'の番です。'+(!activeLocalTurn()?'相手の操作を待っています。':'');$('winner').style.display=game.winner?'block':'none';if(game.winner)$('winner').textContent=game.winner==='draw'?'引き分け！':sideName(game.winner)+'の勝利！';}
+let playedShotIds=new Set();
+function animateShotEffect(fx){
+ const board=$('board');if(!board||!fx||!fx.from)return;
+ const rect=board.getBoundingClientRect();if(!rect.width)return;
+ const cell=rect.width/9,point=pos=>({x:(pos.c+.5)*cell,y:(pos.r+.5)*cell});
+ const start=point(fx.from),impact=fx.impact?point(fx.impact):null,end=fx.to?point(fx.to):null;
+ const layer=document.createElement('div');layer.className='shot-layer';
+ const trail=document.createElement('div');trail.className='shot-trail';
+ const projectile=document.createElement('div');projectile.className='shot-projectile '+(fx.side==='w'?'white':'');projectile.textContent=fx.glyph||'駒';
+ const startPoint=start,flightTarget=impact||end||start;
+ const dx=flightTarget.x-startPoint.x,dy=flightTarget.y-startPoint.y,length=Math.hypot(dx,dy),angle=Math.atan2(dy,dx)*180/Math.PI;
+ trail.style.left=start.x+'px';trail.style.top=start.y+'px';trail.style.width=Math.max(0,length)+'px';trail.style.transform=`rotate(${angle}deg)`;
+ projectile.style.left=start.x+'px';projectile.style.top=start.y+'px';
+ layer.append(trail,projectile);
+ const comic=document.createElement('div');comic.className='shot-comic';comic.textContent='ビューーーン!!';comic.style.left=((start.x+flightTarget.x)/2)+'px';comic.style.top=((start.y+flightTarget.y)/2-cell*.35)+'px';layer.appendChild(comic);
+ board.appendChild(layer);
+ const duration=Math.max(420,Math.min(1350,300+(length/cell)*115));
+ const moveTo=(from,to,ms,spin=720)=>new Promise(resolve=>{
+   if(!to){resolve();return;}
+   if(projectile.animate){const anim=projectile.animate([{left:from.x+'px',top:from.y+'px',transform:'translate(-50%,-50%) rotate(0deg) scale(1)'},{left:to.x+'px',top:to.y+'px',transform:`translate(-50%,-50%) rotate(${spin}deg) scale(1.08)`}],{duration:ms,easing:'cubic-bezier(.18,.75,.25,1)',fill:'forwards'});anim.onfinish=resolve;}
+   else{projectile.style.transition=`left ${ms}ms ease,top ${ms}ms ease,transform ${ms}ms ease`;requestAnimationFrame(()=>{projectile.style.left=to.x+'px';projectile.style.top=to.y+'px';projectile.style.transform=`translate(-50%,-50%) rotate(${spin}deg)`;});setTimeout(resolve,ms+30);}
+ });
+ moveTo(start,flightTarget,duration,1080).then(()=>{
+   comic.remove();
+   if(fx.hit&&impact){
+     const bang=document.createElement('div');bang.className='shot-impact';bang.textContent='ドカッ!!';bang.style.left=impact.x+'px';bang.style.top=impact.y+'px';layer.appendChild(bang);
+     if(bang.animate)bang.animate([{transform:'translate(-50%,-50%) scale(.15)',opacity:0},{transform:'translate(-50%,-50%) scale(1.15)',opacity:1,offset:.55},{transform:'translate(-50%,-50%) scale(.9)',opacity:.95}],{duration:360,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
+     if(board.animate)board.animate([{transform:'translate(0,0)'},{transform:'translate(-2px,1px)'},{transform:'translate(2px,-1px)'},{transform:'translate(0,0)'}],{duration:260});
+     if(end&&Math.hypot(end.x-impact.x,end.y-impact.y)>2){return new Promise(resolve=>setTimeout(resolve,160)).then(()=>moveTo(impact,end,230,-360));}
+     if(!end){projectile.animate?.([{opacity:1,transform:'translate(-50%,-50%) scale(1)'},{opacity:0,transform:'translate(-50%,-50%) scale(.15)'}],{duration:260,fill:'forwards'});}
+   }else{
+     const finish=document.createElement('div');finish.className='shot-comic';finish.textContent='シュバッ!!';finish.style.left=flightTarget.x+'px';finish.style.top=(flightTarget.y-cell*.45)+'px';layer.appendChild(finish);finish.animate?.([{opacity:0,transform:'translate(-50%,-50%) scale(.5)'},{opacity:1,transform:'translate(-50%,-50%) scale(1)'}],{duration:180,fill:'forwards'});
+   }
+ }).finally(()=>setTimeout(()=>layer.remove(),fx.hit?1050:650));
+}
+function renderBoard(){const board=$('board');board.innerHTML='';for(let r=0;r<9;r++)for(let c=0;c<9;c++){const p=game.board[r][c],btn=document.createElement('button');btn.className='sq';btn.setAttribute('role','gridcell');btn.setAttribute('aria-label',`${r+1}段${c+1}筋 ${p?pieceName(p):'空き'}`);if(selectedBoard&&selectedBoard.r===r&&selectedBoard.c===c)btn.classList.add('selected');if(game.lastMove&&game.lastMove.to[0]===r&&game.lastMove.to[1]===c)btn.classList.add('last');if(selectedBoard&&selectedBoard.moves?.some(([rr,cc])=>rr===r&&cc===c))btn.classList.add('target');if(p){const el=document.createElement('div');el.className='piece '+(p.side==='w'?'white':'');el.innerHTML=`<span>${glyph(p)}</span>${p.promoted?'<span class="mini">成</span>':''}${p.hp>1?`<span class="hp">♥${p.hp}</span>`:''}`;el.title=`${pieceName(p)}・${score(p)}点・体力${p.hp}`;btn.appendChild(el);if((p.abilities||[]).length){const badge=document.createElement('span');badge.textContent='✦'+p.abilities.length;badge.style.cssText='position:absolute;left:2px;bottom:1px;font-size:8px;color:#1f603b;font-weight:900';btn.appendChild(badge);}}
+ const trap=(game.traps||[]).find(t=>t.r===r&&t.c===c);if(trap){const mark=document.createElement('span');mark.textContent='⚠';mark.title='罠（踏むと発動）';mark.style.cssText='position:absolute;left:2px;top:1px;font-size:15px;z-index:4;color:'+(trap.ownerSide==='b'?'#a33':'#245');btn.appendChild(mark);btn.style.boxShadow='inset 0 0 0 2px #b65b38';}
+ const co=document.createElement('span');co.className='coord';co.textContent=`${9-c}${String.fromCharCode(49+r)}`;btn.appendChild(co);btn.addEventListener('click',()=>clickSquare(r,c));board.appendChild(btn);}for(const fx of (game.shotEffects||[])){if(fx.id&&!playedShotIds.has(fx.id)){playedShotIds.add(fx.id);if(playedShotIds.size>100)playedShotIds.delete(playedShotIds.values().next().value);requestAnimationFrame(()=>animateShotEffect(fx));}}}
+function renderHands(){for(const side of ['b','w']){const cont=$(side==='b'?'blackHand':'whiteHand');cont.innerHTML='';const hand=game.hands[side];$(side==='b'?'blackHandCount':'whiteHandCount').textContent=hand.length+'枚';const canUse=game.turn===side&&activeLocalTurn()&&!game.winner;hand.forEach(p=>{const wrap=document.createElement('div');wrap.className='hand-item'+(selectedHand===p.id?' selected':'');const play=document.createElement('button');play.className='hand-item';play.style.cssText='border:0;background:none;padding:0;display:flex;align-items:center;gap:5px;color:inherit';play.innerHTML=`<span class="hand-glyph">${glyph(p)}</span><span>${pieceName(p)}<small class="pts">${score(p)}点</small></span>`;play.disabled=!canUse;play.title='打つ駒として選択';play.addEventListener('click',()=>{selectedHand=selectedHand===p.id?null:p.id;selectedBoard=null;render();});const check=document.createElement('input');check.type='checkbox';check.className='spend';check.checked=spendSelected.has(p.id);check.disabled=!canUse;check.title='単語カードを引くために消耗';check.addEventListener('click',e=>e.stopPropagation());check.addEventListener('change',()=>{if(check.checked)spendSelected.add(p.id);else spendSelected.delete(p.id);renderWorkshop();});wrap.append(play,check);cont.appendChild(wrap);});if(!hand.length)cont.innerHTML='<span class="muted">なし</span>';}
+ $('blackHandBlock').classList.toggle('active',game.turn==='b');$('whiteHandBlock').classList.toggle('active',game.turn==='w');}
+function renderPieceDetail(){
+ const el=$('pieceDetail');
+ const selected=selectedBoard?findBoardPiece(selectedBoard.id):null;
+ const handPiece=selectedHand?game.hands[game.turn].find(p=>p.id===selectedHand):null;
+ const p=selected?selected.p:handPiece;
+ if(!p){el.innerHTML='<span class="muted">盤上の駒、または持ち駒を選ぶと得点・体力・付与能力を確認できます。</span>';return;}
+ let html=`<b>${sideName(p.side)}：${pieceName(p)}</b>　${score(p)}点　体力 ${p.hp}/3${handPiece?'（持ち駒）':''}`;
+ if(p.abilities&&p.abilities.length){html+='<div style="margin-top:6px"><b>付与能力</b></div>';p.abilities.forEach(a=>{html+=`<span class="ability-tag"><b>${a.text}</b><br>${effectDescription(a)}（${a.trigger}）</span>`;});}
+ else html+='<div class="muted" style="margin-top:5px">付与能力なし</div>';
+ el.innerHTML=html;
+}
+function renderWorkshop(){
+ const debugTools=$('debugTools'),debugWords=$('debugWords');
+ if(debugTools)debugTools.style.display=mode==='debug'?'block':'none';
+ const debugMode=mode==='debug';
+ $('costValue').parentElement.style.display=debugMode?'none':'';
+ $('drawCards').style.display=debugMode?'none':'';
+ $('offers').style.display=debugMode?'none':'';
+ if(debugWords){
+   debugWords.innerHTML='';
+   if(mode==='debug'){
+     const typeNames={trigger:'条件語',selector:'対象語',modifier:'補助語',destination:'位置指定',effect:'効果語'};
+     [1,2,3].forEach(rank=>{
+       const group=document.createElement('div');group.className='debug-rank';
+       const heading=document.createElement('div');heading.className='debug-rank-title';heading.textContent='ランク '+rank;group.appendChild(heading);
+       const grid=document.createElement('div');grid.className='debug-word-grid';
+       WORDS.filter(w=>w.r===rank).forEach(card=>{
+         const button=document.createElement('button');button.className='debug-word';button.type='button';
+         button.textContent=card.t;
+         const meta=document.createElement('small');meta.textContent=typeNames[card.kind]||'単語';button.appendChild(meta);
+         button.title='クリックして文章に追加';
+         button.addEventListener('click',()=>dispatch({type:'debugAddWord',word:card.t}));
+         grid.appendChild(button);
+       });
+       group.appendChild(grid);debugWords.appendChild(group);
+     });
+   }
+ }
+ const side=game.turn, draft=game.drafts[side]||[],parsed=parseAbility(draft),selected=Array.from(spendSelected);let value=0;for(const id of selected){const p=game.hands[side].find(x=>x.id===id);if(p)value+=score(p);} $('costValue').textContent=value+'点';$('drawCards').disabled=!activeLocalTurn()||!selected.length||game.winner||(game.offers[side]||[]).length>0;
+ $('offers').innerHTML='';(game.offers[side]||[]).forEach((word,i)=>{const def=WORDS.find(w=>w.t===word);const b=document.createElement('button');b.className='offer';b.innerHTML=`${word}<small>ランク ${def?.r||'?'} ・タップして文章に追加</small>`;b.disabled=!activeLocalTurn();b.addEventListener('click',()=>dispatch({type:'chooseWord',index:i}));const keep=document.createElement('button');keep.className='btn small';keep.textContent='保管';keep.disabled=!activeLocalTurn();keep.addEventListener('click',()=>dispatch({type:'storeWord',index:i}));const row=document.createElement('div');row.style.cssText='display:flex;gap:6px;align-items:stretch';b.style.flex='1';row.append(b,keep);$('offers').appendChild(row);});
+ const dr=$('draft');dr.innerHTML='';if(!draft.length)dr.innerHTML='<span class="muted">選んだ単語カードがここに並びます。</span>';draft.forEach((word,i)=>{const chip=document.createElement('span');chip.className='word';const label=document.createElement('span');label.textContent=word;const up=document.createElement('button');up.className='order';up.textContent='↑';up.title='前へ';up.disabled=!activeLocalTurn()||i===0;up.addEventListener('click',()=>dispatch({type:'moveWord',from:i,to:i-1}));const down=document.createElement('button');down.className='order';down.textContent='↓';down.title='後ろへ';down.disabled=!activeLocalTurn()||i===draft.length-1;down.addEventListener('click',()=>dispatch({type:'moveWord',from:i,to:i+1}));const stash=document.createElement('button');stash.className='order';stash.textContent='保管';stash.title='文章からことば保管庫へ移す';stash.disabled=!activeLocalTurn();stash.addEventListener('click',()=>dispatch({type:'storeDraftWord',index:i}));const x=document.createElement('button');x.textContent='×';x.title='取り除く';x.disabled=!activeLocalTurn();x.addEventListener('click',()=>dispatch({type:'removeWord',index:i}));chip.append(up,down,label,stash,x);dr.appendChild(chip);});
+ const vault=game.vault?.[side]||[];let vaultEl=$('vaultCards');if(vaultEl){vaultEl.innerHTML='';if(!vault.length)vaultEl.innerHTML='<span class="muted">保管中のカードはありません。</span>';vault.forEach((word,i)=>{const b=document.createElement('button');b.className='word';b.textContent=word+' ＋';b.title='文章に追加';b.disabled=!activeLocalTurn();b.addEventListener('click',()=>dispatch({type:'useStored',index:i}));vaultEl.appendChild(b);});}
+ const v=$('validation');v.className='validity '+(parsed.ok?'good':draft.length?'bad':'neutral');v.textContent=parsed.ok?`成立：${parsed.text} → ${effectDescription(parsed)}`:(draft.length?parsed.message:'文章を組み立ててください。条件語の前後で意味が変わります。');
+ const target=selectedBoard?findBoardPiece(selectedBoard.id):null;$('assignTarget').textContent='付与先：'+(target?pieceName(target.p)+'（'+sideName(target.p.side)+'）':'未選択');$('assignAbility').disabled=!parsed.ok||!target||target.p.side!==side||!activeLocalTurn();}
+function effectDescription(a){if(a.effect==='罠を設置する'){const inner=a.trapEffect==='生成する'?'駒を生成する':a.trapEffect==='体力回復'?'対象の体力を1回復する':a.trapEffect==='移動させる'?'対象の駒を移動させる':'対象の駒を射出する';return (a.trigger==='移動する時'?'移動前の地点':a.trapDest==='敵陣に'?'敵陣のランダムな地点':a.trapDest==='自陣に'?'自陣のランダムな地点':'指定地点')+'に「踏んだ駒を基準に'+inner+'」罠を設置';}if(a.effect==='射出する'){const subject=!a.target?'自分':a.target==='飛車(竜王)を'?'ランダムな自軍の飛車':a.target==='角行(竜馬)を'?'ランダムな自軍の角行':a.target==='王将を'?'自軍の王将':a.target==='敵の駒を'?'ランダムな敵駒':'ランダムな味方駒';const direction=a.dest==='王将の近くに'?'敵王将の近く':a.dest==='自陣に'?'自陣方向':a.dest==='敵陣に'?'敵陣方向':a.trigger==='敵陣に入った時'?'敵陣方向':a.trigger==='自陣に入った時'?'自陣方向':'前方';return subject+'を'+direction+'へ一直線に射出。敵駒に衝突すると双方1ダメージ';}if(a.effect==='体力回復')return '対象の体力+1';if(a.effect==='生成する'){const who=a.modifier==='能力を多く保有する'?'能力を最も多く持つ敵の駒':a.target==='味方の駒を'?(a.modifier==='点の低い'?'最も点の低い味方の駒':a.modifier==='点の高い'?'最も点の高い味方の駒':'ランダムな味方の駒'):'対象の駒';return who+'の複製を'+(a.dest==='王将の近くに'?'王将の近くに':a.dest==='敵陣に'?'敵陣に':a.dest==='自陣に'?'自陣に':'ランダムな空きマスに')+'生成';}if(a.effect==='移動させる'){const destination=a.dest||'ランダムな空きマスへ';if(a.trigger==='駒を取る時'&&a.target==='敵の駒を')return (a.random?'ランダムな敵の駒':'捕獲対象の敵駒')+'を'+destination+'移動';if(a.target)return '対象の駒を'+destination+'移動';return '発動した駒を'+destination+'移動';}return '効果を発動';}
+function renderLog(){const el=$('log');el.innerHTML='';game.log.slice(-35).forEach(line=>{const d=document.createElement('div');d.className='log-item';d.textContent=line;el.appendChild(d);});}
+function clickSquare(r,c){if(!activeLocalTurn()||game.winner)return;const p=game.board[r][c];if(selectedHand){if(doDropViaDispatch(selectedHand,r,c))return;}
+ if(selectedBoard){const from=selectedBoard;if(from.r===r&&from.c===c){selectedBoard=null;render();return;}if(from.moves?.some(([rr,cc])=>rr===r&&cc===c)){const moving=game.board[from.r][from.c];let promote=false;if(canPromote(moving,from.r,r)){if(mustPromote(moving,r))promote=true;else{pendingMove={fr:from.r,fc:from.c,tr:r,tc:c};$('promotionDesc').textContent=pieceName(moving)+'を成りますか？（成ると移動方法が変わります）';$('promotionModal').classList.add('show');return;}}dispatch({type:'move',fr:from.r,fc:from.c,tr:r,tc:c,promote});selectedBoard=null;return;}}
+ if(p&&p.side===game.turn){selectedBoard={r,c,id:p.id,moves:legalDestinations(r,c,p)};selectedHand=null;render();}else{selectedBoard=null;render();}}
+function doDropViaDispatch(id,r,c){const p=game.hands[game.turn].find(x=>x.id===id);if(!p||!dropAllowed(p,r,c,game.turn)){ $('boardHint').textContent='その場所には打てません（同じ筋の歩・行き所のない駒などを確認）。';return false;}selectedHand=null;dispatch({type:'drop',pieceId:id,r,c});return true;}
+$('drawCards').addEventListener('click',()=>{const ids=[...spendSelected];dispatch({type:'spend',ids});spendSelected.clear();render();});
+$('assignAbility').addEventListener('click',()=>{if(selectedBoard)dispatch({type:'assign',pieceId:selectedBoard.id});selectedBoard=null;render();});
+$('promoteYes').addEventListener('click',()=>{if(pendingMove){dispatch({type:'move',...pendingMove,promote:true});pendingMove=null;selectedBoard=null;render();}$('promotionModal').classList.remove('show');});
+$('promoteNo').addEventListener('click',()=>{if(pendingMove){dispatch({type:'move',...pendingMove,promote:false});pendingMove=null;selectedBoard=null;render();}$('promotionModal').classList.remove('show');});
+
+function cpuMove(){if(mode!=='cpu'||game.turn!=='w'||game.winner)return;const moves=[];for(let r=0;r<9;r++)for(let c=0;c<9;c++){const p=game.board[r][c];if(p&&p.side==='w')for(const [tr,tc] of legalDestinations(r,c,p)){const target=game.board[tr][tc];let value=target?score(target)*2:0;if(canPromote(p,r,tr))value+=1.5+Math.random();moves.push({fr:r,fc:c,tr,tc,promote:canPromote(p,r,tr)&&Math.random()<.65,value:value+Math.random()*1.5});}}
+ if(!moves.length){pushLog('CPUに移動可能な手がありません。');game.turn='b';render();return;}moves.sort((a,b)=>b.value-a.value);const pick=moves[Math.floor(Math.random()*Math.min(5,moves.length))];doMove(pick.fr,pick.fc,pick.tr,pick.tc,pick.promote);render();}
+
+function setMode(next){
+ mode=next;updateLocalOrientation();
+ ['modeLocal','modeCpu','modeOnline','modeDebug'].forEach((id,i)=>$(id).classList.toggle('active',['local','cpu','online','debug'][i]===next));
+ $('modePill').textContent=next.toUpperCase();
+ $('connectionText').textContent=next==='local'?'ローカル対戦：手番に応じて盤面が180度回転します。':next==='cpu'?'練習モード：先手を操作し、後手は簡易CPUが担当します。':next==='debug'?'デバッグ：全単語を自由に追加し、文章判定と能力付与を試せます。':'P2P：4文字コードで接続します。';
+}
+function startGame(next=mode){clearTimeout(cpuTimer);if(network.peer){try{network.peer.destroy();}catch(e){}network={peer:null,conn:null,role:'none',code:'',ready:false};}game=initialGame();selectedBoard=null;selectedHand=null;spendSelected.clear();pendingMove=null;setMode(next);$('networkModal').classList.remove('show');$('promotionModal').classList.remove('show');$('endModal').classList.remove('show');$('winner').style.display='none';$('boardHint').textContent='自分の駒を選び、移動先を選択してください。';render();}
+$('modeLocal').addEventListener('click',()=>startGame('local'));
+$('modeCpu').addEventListener('click',()=>startGame('cpu'));
+$('modeOnline').addEventListener('click',()=>{$('networkModal').classList.add('show');$('hostArea').style.display='none';$('joinArea').style.display='none';$('networkMessage').textContent='部屋を作るか、相手の4文字コードを入力してください。';});
+$('modeDebug').addEventListener('click',()=>startGame('debug'));
+$('debugClearDraft').addEventListener('click',()=>dispatch({type:'debugClearDraft'}));
+$('newGame').addEventListener('click',()=>startGame(mode==='online'?'local':mode));
+$('closeNetwork').addEventListener('click',()=>{$('networkModal').classList.remove('show');});
+$('showJoinButton').addEventListener('click',()=>{$('hostArea').style.display='none';$('joinArea').style.display='block';$('networkMessage').textContent='相手が部屋を作成した後に接続してください。';});
+$('hostButton').addEventListener('click',createRoom);
+$('joinButton').addEventListener('click',joinRoom);
+$('joinCode').addEventListener('input',e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4));
+$('copyCode').addEventListener('click',()=>{const code=network.code;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(code).then(()=>$('networkMessage').textContent='コードをコピーしました。').catch(()=>$('networkMessage').textContent='コピーできません。コードを手動で共有してください。');else $('networkMessage').textContent='コードを手動で共有してください。';});
+function setNetworkMessage(msg){$('networkMessage').textContent=msg;$('connectionText').textContent=msg;}
+function ensurePeerJs(callback){if(window.Peer){callback();return;}setNetworkMessage('P2P機能を読み込み中…');if(!peerLoadPromise){peerLoadPromise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js';script.onload=resolve;script.onerror=reject;document.head.appendChild(script);});}peerLoadPromise.then(callback).catch(()=>setNetworkMessage('PeerJSを読み込めません。インターネット接続を確認してください。'));}
+function createRoom(){if(!window.Peer){ensurePeerJs(createRoom);return;}if(network.peer)try{network.peer.destroy();}catch(e){}const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const code=Array.from({length:4},()=>chars[Math.floor(Math.random()*chars.length)]).join('');network={peer:new Peer('kotoba-'+code,{debug:1}),conn:null,role:'host',code,ready:false};$('hostArea').style.display='block';$('joinArea').style.display='none';$('roomCode').textContent=code;setNetworkMessage('部屋を作成中…');network.peer.on('open',()=>{network.ready=true;game=initialGame();selectedBoard=null;selectedHand=null;spendSelected.clear();$('winner').style.display='none';$('endModal').classList.remove('show');setMode('online');render();setNetworkMessage('部屋を作成しました。相手の接続を待っています。');});network.peer.on('connection',conn=>{network.conn=conn;conn.on('open',()=>{network.ready=true;$('networkModal').classList.remove('show');setNetworkMessage('相手と接続しました。あなたは先手です。');sendSnapshot();});conn.on('data',data=>{if(data&&data.type==='action'){const ok=applyAction(data.action,true);if(ok){render();sendSnapshot();}}});conn.on('close',()=>{network.ready=false;setNetworkMessage('相手との接続が切れました。');});});network.peer.on('error',err=>{setNetworkMessage('接続エラー：'+(err.type||err.message||'不明なエラー')+'。もう一度部屋を作成してください。');});}
+function joinRoom(){if(!window.Peer){ensurePeerJs(joinRoom);return;}const code=$('joinCode').value.trim().toUpperCase();if(!/^[A-Z0-9]{4}$/.test(code)){setNetworkMessage('4文字のコードを入力してください。');return;}if(network.peer)try{network.peer.destroy();}catch(e){}network={peer:new Peer({debug:1}),conn:null,role:'client',code,ready:false};setNetworkMessage('接続先を検索中…');network.peer.on('open',()=>{const conn=network.peer.connect('kotoba-'+code,{reliable:true});network.conn=conn;conn.on('open',()=>{network.ready=true;setMode('online');setNetworkMessage('接続しました。あなたは後手です。');$('networkModal').classList.remove('show');});conn.on('data',data=>{if(data&&data.type==='state'){game=data.state;setMode('online');selectedBoard=null;selectedHand=null;spendSelected.clear();render();$('networkModal').classList.remove('show');setNetworkMessage('P2P接続中（後手）。');}});conn.on('error',e=>setNetworkMessage('通信エラー：'+e.message));conn.on('close',()=>{network.ready=false;setNetworkMessage('相手との接続が切れました。');});});network.peer.on('error',err=>setNetworkMessage('接続できません：'+(err.type||err.message||'コードを確認してください。')));}
+function sendSnapshot(){if(network.conn&&network.ready)network.conn.send({type:'state',state:game});}
+$('rematch').addEventListener('click',()=>{startGame(mode==='online'?'local':mode);});$('closeEnd').addEventListener('click',()=>$('endModal').classList.remove('show'));
+
+// Expose a compact rules/grammar explainer through the board hint on demand.
+$('boardHint').addEventListener('dblclick',()=>{$('boardHint').textContent='王将を直接取ると勝利。二歩・行き所のない駒の打ちは制限。王手・詰み判定はなく、王将を直接取る形式です。';});
+startGame('local');
+</script>
+</body>
+</html>
