@@ -10,7 +10,12 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#fffdf5 0,#f3f0e7 52%,#e9e5d9 100%);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}button{font:inherit;cursor:pointer}button:disabled{cursor:not-allowed;opacity:.42}.app{max-width:1500px;margin:auto;padding:18px clamp(10px,2vw,28px) 36px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:var(--green);color:#f8e9bf;display:grid;place-items:center;font-size:25px;box-shadow:var(--shadow)}h1{font-size:clamp(22px,3vw,32px);margin:0;letter-spacing:.04em}.subtitle{color:var(--muted);font-size:12px;margin-top:2px}.modebar{display:flex;gap:7px;flex-wrap:wrap}.modebar button,.btn{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:9px 13px;color:var(--ink);font-weight:650;transition:.15s}.modebar button.active,.btn.primary{background:var(--green);border-color:var(--green);color:#fff}.btn.gold{background:#f3e5c4;border-color:#e5ce99;color:#5b4216}.btn.danger{color:var(--red);border-color:#d7b3ad}.btn.small{padding:6px 9px;font-size:12px}.statusline{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#e8e5d9;border:1px solid var(--line);padding:9px 13px;border-radius:12px;margin-bottom:14px;font-size:13px}.statusline strong{color:var(--green)}.pill{display:inline-flex;align-items:center;gap:6px;border-radius:30px;padding:4px 9px;background:#d9e6dc;color:#244c3c;font-size:11px;font-weight:750}.pill.red{background:#f1ded9;color:#913d34}.layout{display:grid;grid-template-columns:minmax(190px,245px) minmax(320px,680px) minmax(250px,330px);gap:14px;align-items:start}.panel{background:rgba(255,253,247,.94);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow);min-width:0}.panel h2{font-size:15px;margin:0 0 11px;display:flex;align-items:center;justify-content:space-between}.panel h3{font-size:13px;margin:13px 0 7px}.muted{color:var(--muted);font-size:12px;line-height:1.55}.board-wrap{background:#d5a75f;padding:clamp(5px,1vw,10px);border:5px solid #9d6d32;border-radius:13px;box-shadow:inset 0 0 0 1px #f4d69d,0 16px 30px rgba(80,49,18,.2);width:100%;max-width:680px;margin:auto}.app{transform-origin:center center;transition:transform .32s ease}.app.local-white-view{transform:rotate(180deg)}.app.local-white-view #board{transform:rotate(180deg)}body.local-white-view .modal{transform:rotate(180deg);transform-origin:center center}.board{position:relative;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));gap:1.5px;background:#9a652b;aspect-ratio:1/1;width:100%;min-width:0;min-height:0;overflow:hidden}.sq{position:relative;display:grid;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;appearance:none;border:0;border-radius:1px;background:var(--cell);place-items:center;padding:0;color:#302418}.sq:nth-child(odd){background:var(--cell2)}.sq.selected{outline:3px solid #2b6eae;outline-offset:-3px;z-index:2;background:#f4dc9e}.sq.target{box-shadow:inset 0 0 0 3px rgba(48,111,73,.85)}.sq.last{background:#f3d991}.piece{position:absolute;inset:6% 8%;width:auto;height:auto;clip-path:polygon(50% 0,94% 15%,86% 100%,14% 100%,6% 15%);background:#f6e6bf;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;filter:drop-shadow(1px 2px 1px rgba(50,30,10,.38));font-family:"Yu Mincho",serif;font-weight:850;font-size:clamp(15px,2.2vw,27px);line-height:1;pointer-events:none}.piece.white{transform:rotate(180deg);background:#e6d5af}.piece .mini{font-family:system-ui,sans-serif;font-size:8px;line-height:1.1;margin-top:3px;color:#7c3b29}.piece .hp{position:absolute;right:12%;bottom:7%;font:700 9px system-ui;color:#a42f28;transform:none}.piece.white .hp{transform:rotate(180deg)}.coord{position:absolute;font-size:8px;color:#8f5d2a;pointer-events:none;right:2px;top:1px;opacity:.5}.board-footer{display:flex;justify-content:space-between;gap:10px;margin:10px 2px 0;font-size:11px;color:#60411f}.side-head{display:flex;justify-content:space-between;align-items:center;gap:5px}.side-head .turn-dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--green);margin-right:5px}.side-head.white .turn-dot{background:#b0a18c}.hand-list{display:flex;flex-wrap:wrap;gap:6px}.hand-item{position:relative;display:flex;align-items:center;gap:5px;border:1px solid #ddd2bd;background:#f8f0df;border-radius:9px;padding:5px 7px;font-size:12px;color:#3a3024}.hand-item.selected{outline:2px solid var(--blue);background:#e7f0f8}.hand-item .hand-glyph{font-size:19px;font-family:"Yu Mincho",serif;font-weight:800}.hand-item .pts{font-size:10px;color:#806c4c}.hand-item .spend{accent-color:var(--green);margin:0}.hand-block{margin-bottom:15px}.hand-block.active{border-left:3px solid var(--green);padding-left:8px}.hand-block h3{margin:0 0 7px;font-size:13px}.piece-detail{margin-top:10px;padding:9px;background:#f3efe4;border-radius:10px;font-size:12px}.ability-tag{display:block;padding:6px 8px;margin-top:5px;border-radius:8px;background:#e5eddf;color:#284a36;font-size:11px;line-height:1.45}.ability-tag b{color:#1d3929}.shop-section{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.cost-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}.cost{font-size:12px;color:var(--muted)}.offers{display:grid;gap:7px;margin-top:8px}.offers.free-pick-focus{outline:3px solid #c99d45;outline-offset:5px;border-radius:10px;animation:offersFocus 1.2s ease-out 2}@keyframes offersFocus{0%,100%{outline-color:transparent}40%{outline-color:#c99d45}}.offer{border:1px solid #ddcfaa;background:#fbf4e4;border-radius:10px;text-align:left;padding:9px 10px;font-weight:700;color:#5b441d}.offer small{display:block;color:#947b4e;font-size:10px;margin-top:3px;font-weight:500}.draft{display:flex;flex-wrap:wrap;gap:6px;min-height:42px;padding:8px;background:#f2eee3;border-radius:10px}.word{background:#fff;border:1px solid #d6cdbb;border-radius:8px;padding:6px 8px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px}.word button{border:0;background:none;color:#a14b3d;padding:0 1px;font-size:13px;line-height:1}.word button.order{color:#8c7b5b}.validity{font-size:12px;border-radius:9px;padding:8px;margin-top:8px;line-height:1.5}.validity.good{background:#e1eddf;color:#245338}.validity.bad{background:#f5e8dc;color:#8d4c30}.validity.neutral{background:#eeeae0;color:#6b685f}.assign-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:9px}.log{display:flex;flex-direction:column-reverse;gap:6px;max-height:190px;overflow:auto}.log-item{font-size:11px;line-height:1.45;padding:6px 8px;border-left:2px solid #cdb77f;background:#f8f5ed;border-radius:0 7px 7px 0}.log-item time{color:#999;font-size:9px;margin-right:6px}.center-col{min-width:0}.turn-banner{display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:10px;font-size:13px;font-weight:750;color:var(--green)}.turn-banner .dot{width:10px;height:10px;border-radius:50%;background:var(--green)}.turn-banner.white{color:#75634a}.turn-banner.white .dot{background:#ae9c80}.hint{font-size:11px;color:#736c5d;text-align:center;margin:9px 0 0;min-height:18px}.modal{position:fixed;inset:0;background:rgba(18,27,22,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}.modal.show{display:flex}.modal-card{width:min(420px,100%);background:var(--paper);border-radius:18px;padding:20px;box-shadow:0 25px 70px #101a15a6}.modal-card h2{margin:0 0 8px;font-size:20px}.modal-card p{font-size:13px;color:var(--muted);line-height:1.55}.modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.field{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:16px;letter-spacing:.15em;text-transform:uppercase;background:#fff}.code-display{font-size:32px;letter-spacing:.28em;font-weight:850;color:var(--green);background:#e9efe8;border-radius:12px;text-align:center;padding:13px;margin:12px 0}.winner{background:#f4e5bd;border:1px solid #e3c77f;color:#624913;border-radius:12px;padding:10px;text-align:center;font-weight:800;margin-bottom:10px;display:none}.tiny-note{font-size:10px;color:#8a8478;line-height:1.5}.mobile-section{display:none}
 
 .shot-layer{position:absolute;inset:0;z-index:30;pointer-events:none;overflow:visible}.shot-projectile{position:absolute;display:grid;place-items:center;width:8.2%;aspect-ratio:1/1;clip-path:polygon(50% 0,94% 15%,86% 100%,14% 100%,6% 15%);background:#fff0c7;color:#3b2918;font-family:'Yu Mincho',serif;font-size:clamp(16px,3vw,28px);font-weight:900;filter:drop-shadow(2px 3px 2px #39240b99);border:1px solid #9d6d32;z-index:3;transform:translate(-50%,-50%);text-shadow:0 1px #fff}.shot-projectile.white{background:#e8d7b4}.shot-trail{position:absolute;height:5px;border-radius:9px;background:repeating-linear-gradient(90deg,#fff 0 8px,#f1c75c 8px 15px);transform-origin:0 50%;z-index:1;filter:drop-shadow(0 1px 1px #76522b)}.shot-comic{position:absolute;z-index:4;font-weight:1000;font-size:clamp(13px,2.2vw,22px);color:#fff;text-shadow:-2px -2px 0 #5b3218,2px -2px 0 #5b3218,-2px 2px 0 #5b3218,2px 2px 0 #5b3218,0 4px 5px #39220c;white-space:nowrap;transform:translate(-50%,-50%) rotate(-8deg)}.shot-impact{position:absolute;z-index:5;display:grid;place-items:center;width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff8b8 0 18%,#ff9e3d 45%,#e24c2e 75%,transparent 76%);font-size:clamp(16px,2.6vw,27px);font-weight:1000;color:#fff;text-shadow:0 2px 4px #702c10;transform:translate(-50%,-50%) scale(.2);opacity:0}
-.debug-rank{margin-top:9px}.debug-rank-title{font-size:11px;font-weight:800;color:var(--green);margin-bottom:5px}.debug-word-grid{display:flex;flex-wrap:wrap;gap:5px}.debug-word{border:1px solid #d8cdb8;background:#fbf5e8;border-radius:8px;padding:6px 8px;color:#352f24;font-size:12px}.debug-word:active{background:#e8dfca}.debug-word small{display:block;color:var(--muted);font-size:9px;font-weight:600}.free-pick-notice{position:fixed;z-index:120;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:11px;padding:12px 14px;border:2px solid #e6c36e;border-radius:15px;background:#244c3c;color:#fffdf4;box-shadow:0 12px 34px rgba(18,27,22,.35);animation:freePickPop .24s ease-out}.free-pick-notice[hidden]{display:none}.free-pick-icon{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:50%;background:#e6c36e;color:#493719;font-size:22px;font-weight:900}.free-pick-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}.free-pick-copy strong{font-size:14px;line-height:1.3}.free-pick-copy span{font-size:11px;line-height:1.4;color:#f3e8c9}.free-pick-go{flex:0 0 auto;border:1px solid #f3d990;border-radius:9px;background:#f3e5c4;color:#493719;padding:8px 10px;font-size:12px;font-weight:850}.free-pick-go:active{transform:scale(.97)}@keyframes freePickPop{from{opacity:0;translate:0 -8px}to{opacity:1;translate:0 0}}@media(max-width:480px){.free-pick-notice{gap:8px;padding:10px}.free-pick-copy strong{font-size:12px}.free-pick-copy span{font-size:10px}.free-pick-go{font-size:11px;padding:7px 8px}}@media(max-width:1050px){.layout{grid-template-columns:minmax(180px,230px) minmax(300px,1fr)}.right-panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:15px}.right-panel .shop-wrap{grid-column:1}.right-panel .log-wrap{grid-column:2;grid-row:1/3}.right-panel .detail-wrap{grid-column:1}}
+.debug-rank{margin-top:9px}.debug-rank-title{font-size:11px;font-weight:800;color:var(--green);margin-bottom:5px}.debug-word-grid{display:flex;flex-wrap:wrap;gap:5px}.debug-word{border:1px solid #d8cdb8;background:#fbf5e8;border-radius:8px;padding:6px 8px;color:#352f24;font-size:12px}.debug-word:active{background:#e8dfca}.debug-word small{display:block;color:var(--muted);font-size:9px;font-weight:600}.free-pick-notice{position:fixed;z-index:120;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:11px;padding:12px 14px;border:2px solid #e6c36e;border-radius:15px;background:#244c3c;color:#fffdf4;box-shadow:0 12px 34px rgba(18,27,22,.35);animation:freePickPop .24s ease-out}.free-pick-notice[hidden]{display:none}.free-pick-icon{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:50%;background:#e6c36e;color:#493719;font-size:22px;font-weight:900}.free-pick-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}.free-pick-copy strong{font-size:14px;line-height:1.3}.free-pick-copy span{font-size:11px;line-height:1.4;color:#f3e8c9}.free-pick-go{flex:0 0 auto;border:1px solid #f3d990;border-radius:9px;background:#f3e5c4;color:#493719;padding:8px 10px;font-size:12px;font-weight:850}.free-pick-go:active{transform:scale(.97)}@keyframes freePickPop{from{opacity:0;translate:0 -8px}to{opacity:1;translate:0 0}}@media(max-width:480px){.free-pick-notice{gap:8px;padding:10px}
+.turn-alert{position:fixed;z-index:121;top:calc(env(safe-area-inset-top) + 82px);left:50%;width:min(420px,calc(100% - 28px));padding:13px 18px;border:1px solid #b9d0bf;border-radius:14px;background:#183d2d;color:#fffdf4;box-shadow:0 12px 32px rgba(18,27,22,.32);text-align:center;opacity:0;visibility:hidden;transform:translate(-50%,-12px);transition:opacity .18s ease,transform .18s ease,visibility .18s;pointer-events:none}
+.turn-alert.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.turn-alert strong{display:block;font-size:17px;letter-spacing:.04em}
+.turn-alert span{display:block;margin-top:3px;font-size:12px;color:#e4eadf}
+@media(prefers-reduced-motion:reduce){.turn-alert{transition:none}}.free-pick-copy strong{font-size:12px}.free-pick-copy span{font-size:10px}.free-pick-go{font-size:11px;padding:7px 8px}}@media(max-width:1050px){.layout{grid-template-columns:minmax(180px,230px) minmax(300px,1fr)}.right-panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:15px}.right-panel .shop-wrap{grid-column:1}.right-panel .log-wrap{grid-column:2;grid-row:1/3}.right-panel .detail-wrap{grid-column:1}}
 @media(max-width:700px){.app{padding:10px 8px 24px}.topbar{align-items:flex-start;flex-direction:column}.modebar{width:100%}.modebar button{flex:1;padding:8px 5px;font-size:12px}.statusline{align-items:flex-start;flex-direction:column;gap:5px}.layout{display:flex;flex-direction:column}.center-col{order:1;width:100%}.left-panel{order:2;width:100%}.right-panel{order:3;width:100%;display:block}.board-wrap{max-width:min(100%,620px)}.sq{touch-action:manipulation}.piece{font-size:clamp(13px,4.2vw,24px)}.piece .mini{font-size:7px}.panel{padding:12px}.right-panel .log{max-height:130px}.board-footer{font-size:10px}}
 </style>
 </head>
@@ -61,13 +66,18 @@
       </div>
       <div class="detail-wrap">
         <h3>能力の文法</h3>
-        <div class="tiny-note">条件語（移動 / 捕獲 / 被捕獲）＋対象語＋効果語で構成。条件語より前の対象語は「発動対象」、後ろの対象語は「効果対象」です。<br><br>例1：<b>味方の駒を → 移動する時 → ランダム → 味方の駒を → 体力回復</b><br>＝味方が移動するたび、ランダムな味方1枚の体力+1。<br><br>例2：<b>駒を取る時 → 敵陣に → 敵の駒を → 移動させる</b><br>＝捕獲対象の敵駒を敵陣の空きマスへ移し、捕獲を回避させる。<br><br>例3：<b>駒を取る時 → ランダム → 敵の駒を → 敵陣に → 移動させる</b><br>＝盤上の敵駒をランダムに選び、敵陣へ移動させる。<br><br>例4：<b>移動する時 → 味方の駒を → 生成する</b><br>＝この能力を持つ駒が移動するたび、ランダムな味方駒の複製を生成する。<br><br>例5：<b>移動する時 → 敵の駒を → 移動させる</b><br>＝対象の敵駒をランダムな空きマスへ移動させる。移動先（敵陣に等）を指定しない場合は盤上全体から選ぶ。<br><br>例6：<b>取られる時 → 王将の近くに → 点の低い → 味方の駒を → 生成する</b><br>＝取られる時、最も点の低い味方の駒を複製し、自軍の王将から2マス以内の空きマスに生成する。<br><br>例7：<b>駒を取る時 → 能力を多く保有する → 敵の駒を → 生成する</b><br>＝盤上の敵駒のうち、能力を最も多く持つ駒を選び、その複製をランダムな空きマスに生成する。同数なら候補からランダムに選ぶ。<br><br>射出：<b>敵陣に入った時 → 射出する</b>＝能力の持ち主自身を敵陣方向へ射出。<b>取られる時 → 王将の近くに → 射出する</b>＝自分を敵王将の近くへ射出。<b>移動する時 → 飛車(竜王)を → 自陣に → 射出する</b>＝自軍の飛車をランダムに選び、自陣方向へ射出。射出駒は一直線に飛び、敵駒に当たると双方が体力を1失う。双方が生存した場合は射出駒が衝突地点の直前へ跳ね戻り、体力0の駒は相手の持ち駒になる。王将が撃破されると勝敗が決まる。<br><br>領域進入トリガー：<b>味方が敵陣に入った時</b>（味方が敵陣へ進入）、<b>敵が自陣に入った時</b>（敵が自陣へ進入）、<b>敵陣に入った時</b>（この能力の持ち主から見た敵陣へ、陣営を問わず進入）、<b>自陣に入った時</b>（この能力の持ち主から見た自陣へ、陣営を問わず進入）。陣地の外から中へ移った時に発動し、陣地内での移動では発動しない。駒打ちで陣地内に配置した場合も進入として扱う。</div>
+        <div class="tiny-note">条件語（移動 / 捕獲 / 被捕獲）＋対象語＋効果語で構成。条件語より前の対象語は「発動対象」、後ろの対象語は「効果対象」です。「味方」「敵」は能力を持つ駒の現在の所属陣営を基準に判定します。捕獲されて所属が変わった駒の能力も、新しい所属陣営を基準にします。P2Pでもこの基準は共通です。<br><br>例1：<b>味方の駒を → 移動する時 → ランダム → 味方の駒を → 体力回復</b><br>＝味方が移動するたび、ランダムな味方1枚の体力+1。<br><br>例2：<b>駒を取る時 → 敵陣に → 敵の駒を → 移動させる</b><br>＝捕獲対象の敵駒を敵陣の空きマスへ移し、捕獲を回避させる。<br><br>例3：<b>駒を取る時 → ランダム → 敵の駒を → 敵陣に → 移動させる</b><br>＝盤上の敵駒をランダムに選び、敵陣へ移動させる。<br><br>例4：<b>移動する時 → 味方の駒を → 生成する</b><br>＝この能力を持つ駒が移動するたび、ランダムな味方駒の複製を生成する。<br><br>例5：<b>移動する時 → 敵の駒を → 移動させる</b><br>＝対象の敵駒をランダムな空きマスへ移動させる。移動先（敵陣に等）を指定しない場合は盤上全体から選ぶ。<br><br>例6：<b>取られる時 → 王将の近くに → 点の低い → 味方の駒を → 生成する</b><br>＝取られる時、最も点の低い味方の駒を複製し、自軍の王将から2マス以内の空きマスに生成する。<br><br>例7：<b>駒を取る時 → 能力を多く保有する → 敵の駒を → 生成する</b><br>＝盤上の敵駒のうち、能力を最も多く持つ駒を選び、その複製をランダムな空きマスに生成する。同数なら候補からランダムに選ぶ。<br><br>射出：<b>敵陣に入った時 → 射出する</b>＝能力の持ち主自身を敵陣方向へ射出。<b>取られる時 → 王将の近くに → 射出する</b>＝自分を敵王将の近くへ射出。<b>移動する時 → 飛車(竜王)を → 自陣に → 射出する</b>＝自軍の飛車をランダムに選び、自陣方向へ射出。射出駒は一直線に飛び、敵駒に当たると双方が体力を1失う。双方が生存した場合は射出駒が衝突地点の直前へ跳ね戻り、体力0の駒は相手の持ち駒になる。王将が撃破されると勝敗が決まる。<br><br>ランダムな罠：<b>移動する時 → ランダム → 罠を設置する</b>＝盤上または持ち駒の駒に付与されている成立済みの罠文章から、重複を除いて1つをランダムに選び、その罠を設置する。候補がない場合は設置しない。<br><br>領域進入トリガー：<b>味方が敵陣に入った時</b>（味方が敵陣へ進入）、<b>敵が自陣に入った時</b>（敵が自陣へ進入）、<b>敵陣に入った時</b>（この能力の持ち主から見た敵陣へ、陣営を問わず進入）、<b>自陣に入った時</b>（この能力の持ち主から見た自陣へ、陣営を問わず進入）。陣地の外から中へ移った時に発動し、陣地内での移動では発動しない。駒打ちで陣地内に配置した場合も進入として扱う。</div>
       </div>
       <div class="log-wrap">
         <h3>対局ログ</h3><div class="log" id="log"></div>
       </div>
     </aside>
   </main>
+</div>
+
+<div class="turn-alert" id="turnAlert" role="status" aria-live="assertive" aria-atomic="true" hidden>
+  <strong id="turnAlertTitle">手番が交代しました</strong>
+  <span id="turnAlertDetail">次のプレイヤーの番です。</span>
 </div>
 
 <div class="free-pick-notice" id="freePickNotice" role="alert" aria-live="assertive" hidden>
@@ -101,7 +111,7 @@ const WORDS = [
  {t:'生成する',r:2,kind:'effect'},{t:'移動させる',r:2,kind:'effect'},{t:'射出する',r:2,kind:'effect'},{t:'罠を設置する',r:3,kind:'effect'},{t:'点の低い',r:2,kind:'modifier'},{t:'能力を多く保有する',r:2,kind:'modifier'},{t:'近い',r:2,kind:'modifier'},{t:'駒を取る時',r:2,kind:'trigger'},{t:'味方が敵陣に入った時',r:2,kind:'trigger'},{t:'敵が自陣に入った時',r:2,kind:'trigger'},
  {t:'点の高い',r:3,kind:'modifier'},{t:'遠い',r:2,kind:'modifier'},{t:'移動する時',r:3,kind:'trigger'},{t:'王将を',r:3,kind:'selector'},{t:'王将の近くに',r:3,kind:'destination'},{t:'敵陣に',r:3,kind:'destination'},{t:'自陣に',r:3,kind:'destination'},{t:'持ち駒を',r:3,kind:'selector'},{t:'飛車(竜王)を',r:3,kind:'selector'},{t:'角行(竜馬)を',r:3,kind:'selector'}
 ];
-let game, mode='local', selectedBoard=null, selectedHand=null, spendSelected=new Set(), pendingMove=null, network={peer:null,conn:null,role:'none',code:'',ready:false}, cpuTimer=null, peerLoadPromise=null;
+let game, mode='local', selectedBoard=null, selectedHand=null, spendSelected=new Set(), pendingMove=null, network={peer:null,conn:null,role:'none',code:'',ready:false}, cpuTimer=null, peerLoadPromise=null, turnAlertTimer=null;
 
 function makePiece(type,side,extra={}){return {id:'p'+Math.random().toString(36).slice(2,10),type,side,promoted:false,hp:1,abilities:[],...extra};}
 function initialGame(){
@@ -112,10 +122,23 @@ function initialGame(){
  return {board,hands:{b:[],w:[]},turn:'b',turnCount:1,turnsStarted:{b:1,w:0},drafts:{b:[],w:[]},offers:{b:makeOffer(4),w:[]},freeOffer:{b:true,w:false},freeOfferQueue:{b:0,w:0},vault:{b:[],w:[]},shotEffects:[],traps:[],log:['対局開始。先手に初回の単語カード選択チャンス。','各プレイヤーに初回分を配布し、その後は各自の3回目・5回目・7回目…の手番開始時に配布します。'],winner:null,nextPiece:1,lastMove:null};
 }
 function sideName(s){return s==='draw'?'引き分け':s==='b'?'先手':'後手';}
+function showTurnAlert(side){
+ const box=$('turnAlert');if(!box||!isGameSide(side)||game?.winner)return;
+ $('turnAlertTitle').textContent=sideName(side)+'の番です';
+ let detail='';
+ if(mode==='local')detail='操作するプレイヤーを交代してください。';
+ else if(mode==='cpu')detail=side==='w'?'CPUが考えています。':'あなたの番です。';
+ else if(mode==='online')detail=side===networkLocalSide()?'あなたの番です。':'相手の番です。';
+ else detail='手番が交代しました。';
+ $('turnAlertDetail').textContent=detail;
+ box.hidden=false;box.classList.add('show');
+ clearTimeout(turnAlertTimer);
+ turnAlertTimer=setTimeout(()=>{box.classList.remove('show');turnAlertTimer=setTimeout(()=>{box.hidden=true;},220);},1900);
+}
 function score(p){if(!p)return 0;if(p.type==='K')return 11;if(p.promoted&&['B','R'].includes(p.type))return 12;if(p.promoted)return 6;return PIECE_INFO[p.type].points;}
 function glyph(p){return p.promoted?(PROMOTED_GLYPH[p.type]||PIECE_INFO[p.type].glyph):PIECE_INFO[p.type].glyph;}
 function pieceName(p){return (p.promoted?(PROMOTED_GLYPH[p.type]||'成'+PIECE_INFO[p.type].name):PIECE_INFO[p.type].name);}
-function canAct(side=game.turn){if(game.winner)return false;if(mode==='online')return network.role==='host'?side==='b':network.role==='client'?side==='w':false;if(mode==='cpu')return side==='b';return true;}
+function canAct(side=game.turn){if(game.winner)return false;if(mode==='online')return side===networkLocalSide();if(mode==='cpu')return side==='b';return true;}
 function activeLocalTurn(){return canAct(game.turn);}
 function pushLog(message){game.log.push(message);if(game.log.length>80)game.log.shift();}
 function ensureFreeOfferState(){
@@ -146,10 +169,23 @@ function switchTurn(){
  const ownTurnNo=game.turnsStarted[game.turn];
  if(ownTurnNo%2===1)queueFreeOffer(game.turn,ownTurnNo);
  pushLog(sideName(game.turn)+'の番。');
+ showTurnAlert(game.turn);
 }
 function finishTurn(){switchTurn();render();if(mode==='cpu'&&game.turn==='w'&&!game.winner){clearTimeout(cpuTimer);cpuTimer=setTimeout(cpuMove,550);}if(mode==='online'&&network.role==='host')sendSnapshot();}
 function setWinner(side){game.winner=side;if(side==='draw'){pushLog('引き分け。');render();$('winner').style.display='block';$('winner').textContent='引き分け！ 両王将が同時に撃破されました。';$('endTitle').textContent='引き分け';$('endMessage').textContent='両王将が同時に撃破されました。';}else{pushLog(sideName(side)+'の勝利。');render();$('winner').style.display='block';$('winner').textContent=sideName(side)+'の勝利！ 王将を取りました。';$('endTitle').textContent=sideName(side)+'の勝利';$('endMessage').textContent='対局が終了しました。';}$('endModal').classList.add('show');}
 function clone(obj){return JSON.parse(JSON.stringify(obj));}
+function normalizeGameState(state){
+ if(!state||!Array.isArray(state.board)||!state.hands)return state;
+ for(const side of ['b','w']){
+   if(!Array.isArray(state.hands[side]))state.hands[side]=[];
+   for(const piece of state.hands[side])if(piece)piece.side=side;
+ }
+ for(const row of state.board)if(Array.isArray(row))for(const piece of row){
+   if(piece&&!isGameSide(piece.side))piece.side=null;
+   if(piece&&!Array.isArray(piece.abilities))piece.abilities=[];
+ }
+ return state;
+}
 function inBoard(r,c){return r>=0&&r<9&&c>=0&&c<9;}
 function dir(side){return side==='b'?-1:1;}
 function pathClear(r,c,tr,tc){const dr=Math.sign(tr-r),dc=Math.sign(tc-c);let y=r+dr,x=c+dc;while(y!==tr||x!==tc){if(game.board[y][x])return false;y+=dr;x+=dc;}return true;}
@@ -189,6 +225,13 @@ function parseAbility(tokens){
  const effects=tokens.filter(t=>['体力回復','生成する','移動させる','射出する','罠を設置する'].includes(t));
  if(triggers.length!==1)return {ok:false,message:'条件語を1つ入れてください。'};
  const trigger=triggers[0],ti=tokens.indexOf(trigger),trapIndex=tokens.indexOf('罠を設置する'),isTrap=trapIndex>=0;
+ // 「条件語→ランダム→罠を設置する」は、既に成立・付与されている罠文章から1つを抽選する。
+ if(isTrap&&effects.length===1){
+   if(tokens.length===3&&tokens[ti+1]==='ランダム'&&trapIndex===ti+2){
+     return {ok:true,trigger,effect:'罠を設置する',trapRandomSelect:true,text:tokens.join('')};
+   }
+   return {ok:false,message:'ランダムな罠には「条件語→ランダム→罠を設置する」の順に並べてください。'};
+ }
  if(isTrap){
    if(effects.length!==2||trapIndex!==tokens.lastIndexOf('罠を設置する'))return {ok:false,message:'罠には「罠を設置する」と、その罠が発動する効果を1つ組み合わせてください。'};
    const inner=effects.find(e=>e!=='罠を設置する');
@@ -222,17 +265,26 @@ function parseAbility(tokens){
  if(tokens.filter(t=>['点の低い','点の高い','近い','遠い','能力を多く保有する'].includes(t)).length>1)return {ok:false,message:'選択条件（点の低い等）は1つまでです。'};
  return {ok:true,trigger,effect,watch,target,dest,modifier:modifiers.find(t=>t!=='ランダム')||null,random:tokens.includes('ランダム'),text:tokens.join('')};
 }
+// 味方・敵の基準は「能力を持つ駒の現在の所属陣営」。
+// P2Pでもホスト(b)・参加者(w)の画面視点には依存させず、共有盤面のsideだけで判定する。
+function isGameSide(side){return side==='b'||side==='w';}
+function opposingSide(side){return side==='b'?'w':side==='w'?'b':null;}
+function sideRelation(candidateSide,referenceSide){
+ if(!isGameSide(candidateSide)||!isGameSide(referenceSide))return 'unknown';
+ return candidateSide===referenceSide?'ally':'enemy';
+}
 function selectorMatch(p,sel,ownerSide,location){if(!p)return false;if(!sel)return true;
- if(sel==='敵の駒を')return p.side!==ownerSide;
- if(sel==='味方の駒を')return p.side===ownerSide;
- if(sel==='王将を')return p.type==='K';
- if(sel==='持ち駒を')return location==='hand'&&p.side===ownerSide;
- if(sel==='飛車(竜王)を')return p.type==='R';
- if(sel==='角行(竜馬)を')return p.type==='B';return false;}
+ const relation=sideRelation(p.side,ownerSide);
+ if(sel==='敵の駒を')return relation==='enemy';
+ if(sel==='味方の駒を')return relation==='ally';
+ if(sel==='王将を')return p.type==='K'&&relation==='ally';
+ if(sel==='持ち駒を')return location==='hand'&&relation==='ally';
+ if(sel==='飛車(竜王)を')return p.type==='R'&&relation==='ally';
+ if(sel==='角行(竜馬)を')return p.type==='B'&&relation==='ally';return false;}
 function allOwnedPieces(side,includeHands=true){const out=[];for(let r=0;r<9;r++)for(let c=0;c<9;c++){const p=game.board[r][c];if(p&&p.side===side)out.push({p,r,c,location:'board'});}if(includeHands)for(const p of game.hands[side])out.push({p,r:null,c:null,location:'hand'});return out;}
 function chooseCandidate(list,ability,holder){if(!list.length)return null;const mod=ability.modifier;if(mod==='点の低い'){list.sort((a,b)=>score(a.p)-score(b.p));return list[0];}if(mod==='点の高い'){list.sort((a,b)=>score(b.p)-score(a.p));return list[0];}if((mod==='近い'||mod==='遠い')&&holder.r!=null){list.sort((a,b)=>mod==='近い'?distance(a,holder)-distance(b,holder):distance(b,holder)-distance(a,holder));return list[0];}if(mod==='能力を多く保有する'){const qualified=list.filter(item=>(item.p.abilities||[]).length>0);if(!qualified.length)return null;const maxCount=Math.max(...qualified.map(item=>(item.p.abilities||[]).length));const top=qualified.filter(item=>(item.p.abilities||[]).length===maxCount);return top[Math.floor(Math.random()*top.length)];}return list[Math.floor(Math.random()*list.length)];}
 function distance(a,b){if(a.r==null||b.r==null)return 99;return Math.abs(a.r-b.r)+Math.abs(a.c-b.c);}
-function findAbilityTargets(ability,holder,boardOnly=false){let pool=[];for(const side of ['b','w'])for(const item of allOwnedPieces(side,!boardOnly)){if(!selectorMatch(item.p,ability.target,holder.p.side,item.location))continue;if(ability.target==='敵の駒を'&&item.p.side===holder.p.side)continue;if(ability.target==='味方の駒を'&&item.p.side!==holder.p.side)continue;pool.push(item);}return pool;}
+function findAbilityTargets(ability,holder,boardOnly=false){const referenceSide=holder?.p?.side;if(!isGameSide(referenceSide))return [];const pool=[];for(const side of ['b','w'])for(const item of allOwnedPieces(side,!boardOnly)){if(item.p.side!==side)continue;if(selectorMatch(item.p,ability.target,referenceSide,item.location))pool.push(item);}return pool;}
 function inEnemyCampForSide(row,side){return side==='b'?row<=2:row>=6;}
 function inOwnCampForSide(row,side){return side==='b'?row>=6:row<=2;}
 function triggerMatches(ability,holder,event,actor,context={}){
@@ -242,10 +294,12 @@ function triggerMatches(ability,holder,event,actor,context={}){
    if(event!=='enterZone')return false;
    if(ability.watch&&!selectorMatch(actor.p,ability.watch,holder.p.side,actor.location||'board'))return false;
    const toRow=context.to?.r??actor.r,fromRow=context.from?.r??null,side=holder.p.side;
+   if(!isGameSide(side)||!isGameSide(actor.p.side))return false;
+   const relation=sideRelation(actor.p.side,side);
    const enteredEnemy=toRow!=null&&inEnemyCampForSide(toRow,side)&&(fromRow==null||!inEnemyCampForSide(fromRow,side));
    const enteredOwn=toRow!=null&&inOwnCampForSide(toRow,side)&&(fromRow==null||!inOwnCampForSide(fromRow,side));
-   if(trigger==='味方が敵陣に入った時')return actor.p.side===side&&enteredEnemy;
-   if(trigger==='敵が自陣に入った時')return actor.p.side!==side&&enteredOwn;
+   if(trigger==='味方が敵陣に入った時')return relation==='ally'&&enteredEnemy;
+   if(trigger==='敵が自陣に入った時')return relation==='enemy'&&enteredOwn;
    if(trigger==='敵陣に入った時')return enteredEnemy;
    if(trigger==='自陣に入った時')return enteredOwn;
  }
@@ -302,7 +356,7 @@ function launchPiece(pieceId,ability,holder){
  const path=getShotPath(from,projectile,ability);let lastEmpty={...from},collision=null,blockedBy=null;
  for(const cell of path){
    const occupant=game.board[cell.r][cell.c];
-   if(occupant){if(occupant.side!==projectile.side)collision={...cell,p:occupant};else blockedBy={...cell,p:occupant};break;}
+   if(occupant){const relation=sideRelation(occupant.side,projectile.side);if(relation==='enemy')collision={...cell,p:occupant};else blockedBy={...cell,p:occupant};break;}
    lastEmpty={...cell};
  }
  let impact=collision?{r:collision.r,c:collision.c}:null,finalPos=null,projectileDead=false,targetDead=false;
@@ -347,11 +401,30 @@ function launchPiece(pieceId,ability,holder){
 }
 function findShotTarget(ability,holder){
  if(!ability.target)return findBoardPiece(holder.p.id);
- const pool=findAbilityTargets(ability,holder,true).filter(item=>{
-   if(ability.target==='敵の駒を')return item.p.side!==holder.p.side;
-   return item.p.side===holder.p.side;
- });
+ const pool=findAbilityTargets(ability,holder,true);
  const chosen=chooseCandidate(pool,ability,holder);return chosen?findBoardPiece(chosen.p.id):null;
+}
+function establishedTrapTemplates(excludeAbility=null){
+ const candidates=[],seen=new Set();
+ const addPiece=piece=>{
+   for(const ability of piece?.abilities||[]){
+     if(ability===excludeAbility||ability.effect!=='罠を設置する'||!['体力回復','生成する','移動させる','射出する'].includes(ability.trapEffect))continue;
+     const signature=ability.text||[ability.trapEffect,ability.trapTarget,ability.trapModifier,ability.trapRandom,ability.trapDest].join('|');
+     if(seen.has(signature))continue;
+     seen.add(signature);candidates.push(ability);
+   }
+ };
+ // 盤上・持ち駒の双方から、既に駒へ付与されている成立済みの罠文章を集める。
+ for(let r=0;r<9;r++)for(let c=0;c<9;c++)if(game.board[r][c])addPiece(game.board[r][c]);
+ for(const side of ['b','w'])for(const piece of game.hands[side]||[])addPiece(piece);
+ return candidates;
+}
+function installRandomEstablishedTrap(ability,holder,context={}){
+ const candidates=establishedTrapTemplates(ability);
+ if(!candidates.length){pushLog(`${pieceName(holder.p)}の能力：抽選できる成立済みの罠文章がない。`);return;}
+ const selected=candidates[Math.floor(Math.random()*candidates.length)];
+ pushLog(`成立済みの罠文章から「${selected.text||'罠の文章'}」をランダムに選択。`);
+ installTrap(selected,holder,context);
 }
 function installTrap(ability,holder,context={}){
  let pos=null;
@@ -395,7 +468,7 @@ function resolveAbilities(event,actorPiece,actorPos,context={}){
  const actor={p:actorPiece,r:actorPos?.r??null,c:actorPos?.c??null,location:actorPos?'board':'hand'};
  const holders=[];for(let r=0;r<9;r++)for(let c=0;c<9;c++){const p=game.board[r][c];if(p)for(const a of p.abilities||[])holders.push({p,r,c,a});}
  for(const holder of holders){if(game.winner)break;const liveHolder=findBoardPiece(holder.p.id);if(!liveHolder)continue;holder.r=liveHolder.r;holder.c=liveHolder.c;if(!triggerMatches(holder.a,holder,event,actor,context))continue;const a=holder.a;
-   if(a.effect==='罠を設置する'){installTrap(a,holder,context);}
+   if(a.effect==='罠を設置する'){if(a.trapRandomSelect)installRandomEstablishedTrap(a,holder,context);else installTrap(a,holder,context);}
    else if(a.effect==='体力回復'){
      let targets=a.target?findAbilityTargets(a,holder):[{p:holder.p,r:holder.r,c:holder.c,location:'board'}];const chosen=chooseCandidate(targets,a,holder);if(chosen){chosen.p.hp=Math.min(3,(chosen.p.hp||1)+1);pushLog(`${pieceName(holder.p)}の能力：${pieceName(chosen.p)}の体力+1。`);}
    }else if(a.effect==='生成する'){
@@ -460,7 +533,7 @@ function doDrop(pieceId,r,c){const idx=game.hands[game.turn].findIndex(p=>p.id==
 function makeOffer(total){const weights=total>=10?[.1,.25,.65]:total>=7?[.15,.35,.5]:total>=4?[.4,.6,0]:[1,0,0];const chosen=[];for(let i=0;i<3;i++){let pool=WORDS.filter(w=>!chosen.includes(w.t)&&Math.random()<1);const roll=Math.random(),rank=roll<weights[0]?1:roll<weights[0]+weights[1]?2:3;let set=pool.filter(w=>w.r===rank);if(!set.length)set=pool.filter(w=>w.r<=Math.max(1,rank));if(!set.length)set=pool;const word=set[Math.floor(Math.random()*set.length)];if(word&&!chosen.includes(word.t))chosen.push(word.t);}
  while(chosen.length<3){const w=WORDS[Math.floor(Math.random()*WORDS.length)].t;if(!chosen.includes(w))chosen.push(w);}return chosen;
 }
-function applyAction(action,remote=false){
+function applyAction(action,remote=false,remoteSide=null){
  if(action.type==='debugAddWord'||action.type==='debugClearDraft'){
    if(mode!=='debug')return false;
    if(action.type==='debugAddWord'){
@@ -469,7 +542,8 @@ function applyAction(action,remote=false){
    }
    game.drafts[game.turn]=[];pushLog('DEBUG：組み立て中の文章を消去。');return true;
  }
- if(game.winner)return false;if(remote&&mode==='online'&&game.turn!=='w')return false;
+ if(game.winner)return false;
+ if(remote&&mode==='online'&&(networkLocalSide()!=='b'||remoteSide!=='w'||game.turn!==remoteSide))return false;
  if(action.type==='spend'){
    const ids=action.ids||[];const hand=game.hands[game.turn];const picks=ids.map(id=>hand.find(p=>p.id===id)).filter(Boolean);if(!picks.length||picks.length!==ids.length)return false;if((game.offers[game.turn]||[]).length)return false;const total=picks.reduce((s,p)=>s+score(p),0);for(const id of ids){const i=hand.findIndex(p=>p.id===id);if(i>=0)hand.splice(i,1);}game.offers[game.turn]=makeOffer(total);game.freeOffer=game.freeOffer||{b:false,w:false};game.freeOffer[game.turn]=false;pushLog(`${sideName(game.turn)}が持ち駒を消耗（${total}点）し、単語カードを引いた。`);return true;
  }
@@ -488,7 +562,8 @@ function applyAction(action,remote=false){
  if(action.type==='drop')return doDrop(action.pieceId,action.r,action.c);
  return false;
 }
-function dispatch(action){if(!activeLocalTurn())return;if(mode==='online'&&network.role==='client'){if(network.conn&&network.ready)network.conn.send({type:'action',action});return;}const changed=applyAction(action,false);if(changed){render();if(mode==='online'&&network.role==='host')sendSnapshot();}}
+function networkLocalSide(){return mode==='online'?(network.role==='host'?'b':network.role==='client'?'w':null):null;}
+function dispatch(action){if(!activeLocalTurn())return;if(mode==='online'&&network.role==='client'){const senderSide=networkLocalSide();if(network.conn&&network.ready&&senderSide==='w')network.conn.send({type:'action',senderSide,action});return;}const changed=applyAction(action,false);if(changed){render();if(mode==='online'&&network.role==='host')sendSnapshot();}}
 function findBoardPiece(id){for(let r=0;r<9;r++)for(let c=0;c<9;c++){const p=game.board[r][c];if(p&&p.id===id)return {p,r,c};}return null;}
 let lastLocalWhiteView=null;
 function updateLocalOrientation(){
@@ -597,7 +672,7 @@ function renderWorkshop(){
  const vault=game.vault?.[side]||[];let vaultEl=$('vaultCards');if(vaultEl){vaultEl.innerHTML='';if(!vault.length)vaultEl.innerHTML='<span class="muted">保管中のカードはありません。</span>';vault.forEach((word,i)=>{const b=document.createElement('button');b.className='word';b.textContent=word+' ＋';b.title='文章に追加';b.disabled=!activeLocalTurn();b.addEventListener('click',()=>dispatch({type:'useStored',index:i}));vaultEl.appendChild(b);});}
  const v=$('validation');v.className='validity '+(parsed.ok?'good':draft.length?'bad':'neutral');v.textContent=parsed.ok?`成立：${parsed.text} → ${effectDescription(parsed)}`:(draft.length?parsed.message:'文章を組み立ててください。条件語の前後で意味が変わります。');
  const target=selectedBoard?findBoardPiece(selectedBoard.id):null;$('assignTarget').textContent='付与先：'+(target?pieceName(target.p)+'（'+sideName(target.p.side)+'）':'未選択');$('assignAbility').disabled=!parsed.ok||!target||target.p.side!==side||!activeLocalTurn();}
-function effectDescription(a){if(a.effect==='罠を設置する'){const inner=a.trapEffect==='生成する'?'駒を生成する':a.trapEffect==='体力回復'?'対象の体力を1回復する':a.trapEffect==='移動させる'?'対象の駒を移動させる':'対象の駒を射出する';return (a.trigger==='移動する時'?'移動前の地点':a.trapDest==='敵陣に'?'敵陣のランダムな地点':a.trapDest==='自陣に'?'自陣のランダムな地点':'指定地点')+'に「踏んだ駒を基準に'+inner+'」罠を設置';}if(a.effect==='射出する'){const subject=!a.target?'自分':a.target==='飛車(竜王)を'?'ランダムな自軍の飛車':a.target==='角行(竜馬)を'?'ランダムな自軍の角行':a.target==='王将を'?'自軍の王将':a.target==='敵の駒を'?'ランダムな敵駒':'ランダムな味方駒';const direction=a.dest==='王将の近くに'?'敵王将の近く':a.dest==='自陣に'?'自陣方向':a.dest==='敵陣に'?'敵陣方向':a.trigger==='敵陣に入った時'?'敵陣方向':a.trigger==='自陣に入った時'?'自陣方向':'前方';return subject+'を'+direction+'へ一直線に射出。敵駒に衝突すると双方1ダメージ';}if(a.effect==='体力回復')return '対象の体力+1';if(a.effect==='生成する'){const who=a.modifier==='能力を多く保有する'?'能力を最も多く持つ敵の駒':a.target==='味方の駒を'?(a.modifier==='点の低い'?'最も点の低い味方の駒':a.modifier==='点の高い'?'最も点の高い味方の駒':a.modifier==='近い'?'最も近い味方の駒':a.modifier==='遠い'?'最も遠い味方の駒':'ランダムな味方の駒'):'対象の駒';return who+'の複製を'+(a.dest==='王将の近くに'?'王将の近くに':a.dest==='敵陣に'?'敵陣に':a.dest==='自陣に'?'自陣に':'ランダムな空きマスに')+'生成';}if(a.effect==='移動させる'){const destination=a.dest||'ランダムな空きマスへ';if(a.trigger==='駒を取る時'&&a.target==='敵の駒を')return (a.random?'ランダムな敵の駒':'捕獲対象の敵駒')+'を'+destination+'移動';if(a.target)return '対象の駒を'+destination+'移動';return '発動した駒を'+destination+'移動';}return '効果を発動';}
+function effectDescription(a){if(a.effect==='罠を設置する'){if(a.trapRandomSelect)return '成立済みの罠文章からランダムに1つ選び、その罠を設置';const inner=a.trapEffect==='生成する'?'駒を生成する':a.trapEffect==='体力回復'?'対象の体力を1回復する':a.trapEffect==='移動させる'?'対象の駒を移動させる':'対象の駒を射出する';return (a.trigger==='移動する時'?'移動前の地点':a.trapDest==='敵陣に'?'敵陣のランダムな地点':a.trapDest==='自陣に'?'自陣のランダムな地点':'指定地点')+'に「踏んだ駒を基準に'+inner+'」罠を設置';}if(a.effect==='射出する'){const subject=!a.target?'自分':a.target==='飛車(竜王)を'?'ランダムな自軍の飛車':a.target==='角行(竜馬)を'?'ランダムな自軍の角行':a.target==='王将を'?'自軍の王将':a.target==='敵の駒を'?'ランダムな敵駒':'ランダムな味方駒';const direction=a.dest==='王将の近くに'?'敵王将の近く':a.dest==='自陣に'?'自陣方向':a.dest==='敵陣に'?'敵陣方向':a.trigger==='敵陣に入った時'?'敵陣方向':a.trigger==='自陣に入った時'?'自陣方向':'前方';return subject+'を'+direction+'へ一直線に射出。敵駒に衝突すると双方1ダメージ';}if(a.effect==='体力回復')return '対象の体力+1';if(a.effect==='生成する'){const who=a.modifier==='能力を多く保有する'?'能力を最も多く持つ敵の駒':a.target==='味方の駒を'?(a.modifier==='点の低い'?'最も点の低い味方の駒':a.modifier==='点の高い'?'最も点の高い味方の駒':a.modifier==='近い'?'最も近い味方の駒':a.modifier==='遠い'?'最も遠い味方の駒':'ランダムな味方の駒'):'対象の駒';return who+'の複製を'+(a.dest==='王将の近くに'?'王将の近くに':a.dest==='敵陣に'?'敵陣に':a.dest==='自陣に'?'自陣に':'ランダムな空きマスに')+'生成';}if(a.effect==='移動させる'){const destination=a.dest||'ランダムな空きマスへ';if(a.trigger==='駒を取る時'&&a.target==='敵の駒を')return (a.random?'ランダムな敵の駒':'捕獲対象の敵駒')+'を'+destination+'移動';if(a.target)return '対象の駒を'+destination+'移動';return '発動した駒を'+destination+'移動';}return '効果を発動';}
 function renderLog(){const el=$('log');el.innerHTML='';game.log.slice(-35).forEach(line=>{const d=document.createElement('div');d.className='log-item';d.textContent=line;el.appendChild(d);});}
 function clickSquare(r,c){if(!activeLocalTurn()||game.winner)return;const p=game.board[r][c];if(selectedHand){if(doDropViaDispatch(selectedHand,r,c))return;}
  if(selectedBoard){const from=selectedBoard;if(from.r===r&&from.c===c){selectedBoard=null;render();return;}if(from.moves?.some(([rr,cc])=>rr===r&&cc===c)){const moving=game.board[from.r][from.c];let promote=false;if(canPromote(moving,from.r,r)){if(mustPromote(moving,r))promote=true;else{pendingMove={fr:from.r,fc:from.c,tr:r,tc:c};$('promotionDesc').textContent=pieceName(moving)+'を成りますか？（成ると移動方法が変わります）';$('promotionModal').classList.add('show');return;}}dispatch({type:'move',fr:from.r,fc:from.c,tr:r,tc:c,promote});selectedBoard=null;return;}}
@@ -623,7 +698,7 @@ function setMode(next){
  $('modePill').textContent=next.toUpperCase();
  $('connectionText').textContent=next==='local'?'ローカル対戦：手番に応じて画面が回転します（盤面の向きは固定）。':next==='cpu'?'練習モード：先手を操作し、後手は簡易CPUが担当します。':next==='debug'?'デバッグ：全単語を自由に追加し、文章判定と能力付与を試せます。':'P2P：4文字コードで接続します。';
 }
-function startGame(next=mode){clearTimeout(cpuTimer);if(network.peer){try{network.peer.destroy();}catch(e){}network={peer:null,conn:null,role:'none',code:'',ready:false};}game=initialGame();selectedBoard=null;selectedHand=null;spendSelected.clear();pendingMove=null;setMode(next);$('networkModal').classList.remove('show');$('promotionModal').classList.remove('show');$('endModal').classList.remove('show');$('winner').style.display='none';$('boardHint').textContent='自分の駒を選び、移動先を選択してください。';render();}
+function startGame(next=mode){clearTimeout(cpuTimer);clearTimeout(turnAlertTimer);const turnAlert=$('turnAlert');if(turnAlert){turnAlert.classList.remove('show');turnAlert.hidden=true;}if(network.peer){try{network.peer.destroy();}catch(e){}network={peer:null,conn:null,role:'none',code:'',ready:false};}game=initialGame();selectedBoard=null;selectedHand=null;spendSelected.clear();pendingMove=null;setMode(next);$('networkModal').classList.remove('show');$('promotionModal').classList.remove('show');$('endModal').classList.remove('show');$('winner').style.display='none';$('boardHint').textContent='自分の駒を選び、移動先を選択してください。';render();}
 $('modeLocal').addEventListener('click',()=>startGame('local'));
 $('modeCpu').addEventListener('click',()=>startGame('cpu'));
 $('modeOnline').addEventListener('click',()=>{$('networkModal').classList.add('show');$('hostArea').style.display='none';$('joinArea').style.display='none';$('networkMessage').textContent='部屋を作るか、相手の4文字コードを入力してください。';});
@@ -638,8 +713,8 @@ $('joinCode').addEventListener('input',e=>e.target.value=e.target.value.toUpperC
 $('copyCode').addEventListener('click',()=>{const code=network.code;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(code).then(()=>$('networkMessage').textContent='コードをコピーしました。').catch(()=>$('networkMessage').textContent='コピーできません。コードを手動で共有してください。');else $('networkMessage').textContent='コードを手動で共有してください。';});
 function setNetworkMessage(msg){$('networkMessage').textContent=msg;$('connectionText').textContent=msg;}
 function ensurePeerJs(callback){if(window.Peer){callback();return;}setNetworkMessage('P2P機能を読み込み中…');if(!peerLoadPromise){peerLoadPromise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js';script.onload=resolve;script.onerror=reject;document.head.appendChild(script);});}peerLoadPromise.then(callback).catch(()=>setNetworkMessage('PeerJSを読み込めません。インターネット接続を確認してください。'));}
-function createRoom(){if(!window.Peer){ensurePeerJs(createRoom);return;}if(network.peer)try{network.peer.destroy();}catch(e){}const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const code=Array.from({length:4},()=>chars[Math.floor(Math.random()*chars.length)]).join('');network={peer:new Peer('kotoba-'+code,{debug:1}),conn:null,role:'host',code,ready:false};$('hostArea').style.display='block';$('joinArea').style.display='none';$('roomCode').textContent=code;setNetworkMessage('部屋を作成中…');network.peer.on('open',()=>{network.ready=true;game=initialGame();selectedBoard=null;selectedHand=null;spendSelected.clear();$('winner').style.display='none';$('endModal').classList.remove('show');setMode('online');render();setNetworkMessage('部屋を作成しました。相手の接続を待っています。');});network.peer.on('connection',conn=>{network.conn=conn;conn.on('open',()=>{network.ready=true;$('networkModal').classList.remove('show');setNetworkMessage('相手と接続しました。あなたは先手です。');sendSnapshot();});conn.on('data',data=>{if(data&&data.type==='action'){const ok=applyAction(data.action,true);if(ok){render();sendSnapshot();}}});conn.on('close',()=>{network.ready=false;setNetworkMessage('相手との接続が切れました。');});});network.peer.on('error',err=>{setNetworkMessage('接続エラー：'+(err.type||err.message||'不明なエラー')+'。もう一度部屋を作成してください。');});}
-function joinRoom(){if(!window.Peer){ensurePeerJs(joinRoom);return;}const code=$('joinCode').value.trim().toUpperCase();if(!/^[A-Z0-9]{4}$/.test(code)){setNetworkMessage('4文字のコードを入力してください。');return;}if(network.peer)try{network.peer.destroy();}catch(e){}network={peer:new Peer({debug:1}),conn:null,role:'client',code,ready:false};setNetworkMessage('接続先を検索中…');network.peer.on('open',()=>{const conn=network.peer.connect('kotoba-'+code,{reliable:true});network.conn=conn;conn.on('open',()=>{network.ready=true;setMode('online');setNetworkMessage('接続しました。あなたは後手です。');$('networkModal').classList.remove('show');});conn.on('data',data=>{if(data&&data.type==='state'){game=data.state;setMode('online');selectedBoard=null;selectedHand=null;spendSelected.clear();render();$('networkModal').classList.remove('show');setNetworkMessage('P2P接続中（後手）。');}});conn.on('error',e=>setNetworkMessage('通信エラー：'+e.message));conn.on('close',()=>{network.ready=false;setNetworkMessage('相手との接続が切れました。');});});network.peer.on('error',err=>setNetworkMessage('接続できません：'+(err.type||err.message||'コードを確認してください。')));}
+function createRoom(){if(!window.Peer){ensurePeerJs(createRoom);return;}if(network.peer)try{network.peer.destroy();}catch(e){}const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const code=Array.from({length:4},()=>chars[Math.floor(Math.random()*chars.length)]).join('');network={peer:new Peer('kotoba-'+code,{debug:1}),conn:null,role:'host',code,ready:false};$('hostArea').style.display='block';$('joinArea').style.display='none';$('roomCode').textContent=code;setNetworkMessage('部屋を作成中…');network.peer.on('open',()=>{network.ready=true;game=initialGame();selectedBoard=null;selectedHand=null;spendSelected.clear();$('winner').style.display='none';$('endModal').classList.remove('show');setMode('online');render();setNetworkMessage('部屋を作成しました。相手の接続を待っています。');});network.peer.on('connection',conn=>{network.conn=conn;conn.on('open',()=>{network.ready=true;$('networkModal').classList.remove('show');setNetworkMessage('相手と接続しました。あなたは先手です。');sendSnapshot();});conn.on('data',data=>{if(data&&data.type==='action'&&data.senderSide==='w'&&game.turn==='w'){const ok=applyAction(data.action,true,data.senderSide);if(ok){render();sendSnapshot();}}});conn.on('close',()=>{network.ready=false;setNetworkMessage('相手との接続が切れました。');});});network.peer.on('error',err=>{setNetworkMessage('接続エラー：'+(err.type||err.message||'不明なエラー')+'。もう一度部屋を作成してください。');});}
+function joinRoom(){if(!window.Peer){ensurePeerJs(joinRoom);return;}const code=$('joinCode').value.trim().toUpperCase();if(!/^[A-Z0-9]{4}$/.test(code)){setNetworkMessage('4文字のコードを入力してください。');return;}if(network.peer)try{network.peer.destroy();}catch(e){}network={peer:new Peer({debug:1}),conn:null,role:'client',code,ready:false};setNetworkMessage('接続先を検索中…');network.peer.on('open',()=>{const conn=network.peer.connect('kotoba-'+code,{reliable:true});network.conn=conn;conn.on('open',()=>{network.ready=true;setMode('online');setNetworkMessage('接続しました。あなたは後手です。');$('networkModal').classList.remove('show');});conn.on('data',data=>{if(data&&data.type==='state'){const previousTurn=game?.turn;game=normalizeGameState(data.state);setMode('online');if(previousTurn&&previousTurn!==game.turn)showTurnAlert(game.turn);selectedBoard=null;selectedHand=null;spendSelected.clear();render();$('networkModal').classList.remove('show');setNetworkMessage('P2P接続中（後手）。');}});conn.on('error',e=>setNetworkMessage('通信エラー：'+e.message));conn.on('close',()=>{network.ready=false;setNetworkMessage('相手との接続が切れました。');});});network.peer.on('error',err=>setNetworkMessage('接続できません：'+(err.type||err.message||'コードを確認してください。')));}
 function sendSnapshot(){if(network.conn&&network.ready)network.conn.send({type:'state',state:game});}
 $('rematch').addEventListener('click',()=>{startGame(mode==='online'?'local':mode);});$('closeEnd').addEventListener('click',()=>$('endModal').classList.remove('show'));
 
